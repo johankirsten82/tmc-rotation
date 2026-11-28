@@ -23,7 +23,7 @@
  "APP_ID": "tmctravel",
  "NAME": "TMC Rotation",
  "SHORT": "TMC Rotation",
- "VER": "1.16.1",
+ "VER": "1.17.0",
  "COLOR": "#1d4ed8",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR_DARK": "#1e3a8a",
@@ -152,16 +152,17 @@ nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:an
 .fixB{width:auto;min-width:120px;min-height:56px;background:#b45309;font-size:18px}.fixN{width:100%}
 .dsc h2{color:#b91c1c}.dsc button{min-height:60px;font-size:20px}
 .modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
-.ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}
-.qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}
+.ncW{background:#fee2e2;border:1px solid #dc2626;color:#7f1d1d}.ncW>b{display:block;margin:0 0 4px}.ncW>span{display:block}
+.qr{width:240px;height:240px;max-width:80vw;max-height:80vw;background:#fff}.qrCv{display:block;width:min(280px,86vw);height:auto;aspect-ratio:1;margin:10px auto;background:#fff;padding:10px;border-radius:12px;direction:ltr}#shareQrCv,#shareQrUrl{direction:ltr;unicode-bidi:isolate}
 
-/*TMC-SIGNIN v1 — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
+/*TMC-SIGNIN v2 (VER 17: Name + Surname) — shared sign-in block. Copy as-is. Only --tmcS-c/--tmcS-cd (colour), the logo and the app name may differ.*/
 .tmcS{position:fixed!important;inset:0!important;z-index:9000!important;overflow:auto!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important;margin:0!important;min-height:0!important;background:linear-gradient(var(--tmcS-c,#0f766e),var(--tmcS-cd,#115e59))!important;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;box-sizing:border-box!important}
 .tmcS *{box-sizing:border-box!important;font-family:inherit!important;letter-spacing:normal!important}
 .tmcS .signin{position:relative!important;width:100%!important;max-width:380px!important;margin:0!important;padding:0!important}
 .tmcS .signin>.card{display:block!important;background:#fff!important;border-radius:14px!important;padding:16px!important;margin:0!important;width:100%!important;max-width:none!important;box-shadow:0 1px 3px #0002!important;text-align:center!important;border:0!important}
 .tmcS .tmcS-logo{display:block!important;width:84px!important;height:84px!important;margin:0 auto!important;border-radius:14px!important;padding:0!important}
 .tmcS .tmcS-t{display:block!important;margin:10px 0 12px!important;padding:0!important;font-size:22px!important;line-height:28px!important;height:28px!important;font-weight:700!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;color:#0f172a!important}
+.tmcS .tmcS-lab{display:block!important;width:100%!important;margin:0 0 4px!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;font-size:15px!important;line-height:20px!important;font-weight:700!important;color:#334155!important;text-align:start!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .tmcS .tmcS-lang,.tmcS .tmcS-name{display:block!important;width:100%!important;height:58px!important;min-height:58px!important;max-height:58px!important;margin:0 0 12px!important;padding:0 14px!important;font-size:18px!important;line-height:normal!important;border:1px solid #cbd5e1!important;border-radius:12px!important;color:#0f172a!important;box-shadow:none!important;outline-offset:0}
 .tmcS .tmcS-lang{background:#eef2f6!important;text-align:center!important;text-align-last:center!important}
 .tmcS .tmcS-name{background:#fff!important;text-align:start!important}
@@ -180,9 +181,11 @@ nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:an
 .pchip{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:20px;padding:10px 12px;margin:6px 0;border:2px solid #1B7F3B;border-radius:12px;background:#fff}.pchip .pX{width:auto;min-width:52px;min-height:48px;font-size:20px;margin:0}.pFull{font-size:18px;font-weight:700;color:#b00020;background:#fdecea;border:2px solid #b00020;border-radius:12px;padding:12px;margin:8px 0}.pPick{font-size:20px;min-height:56px;width:100%;margin:8px 0}
 .seg{display:flex;gap:8px}.seg button{margin:4px 0;flex:1}.seg button.on{outline:4px solid #f59e0b}
 .seg.sv button{min-height:84px;font-size:22px;font-weight:700}.seg.sv button.on{outline:5px solid #f59e0b;background:#fde68a}
+.navBack{display:block!important;width:100%!important;min-height:58px!important;margin:6px 0 12px!important;padding:10px!important;font-size:18px!important;font-weight:700!important;text-align:center!important;background:#e5e7eb!important;color:#1f2937!important;border:0!important;border-radius:10px!important;box-shadow:none!important}@media print{.navBack{display:none!important}}.navAsk .card h2{font-size:24px}.navAsk .card button{min-height:60px;font-size:22px}
 </style></head><body>
 <div id="app"></div>
 <script src="lib/jszip.min.js"></script>
+<script src="shared/qr.js"></script>
 <script>
 "use strict";
 (function(){
@@ -198,14 +201,14 @@ window.TMC={P:P,L:L};
 
 /* ---------------- Texts EN / FR / AR ---------------- */
 const T={en:{
-hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Choose from phone",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",go:"Continue",needName:"Please type your name.",
+hello:"Hi",reports:"Reports",rpPick:"Choose a report",rpToday:"Today",rpMonth:"This month",rpDates:"Pick dates",rpFrom:"From",rpTo:"To",rpShow:"Show",rpXls:"📥 Download Excel",rpPrint:"🖨️ Print",rpBack:"⬅ Back",rpNone:"No data for these dates.",rpPeriod:"Period",rpDemo:"Notes per person",rpDate:"Date",rpPerson:"Person",rpNotes:"Notes",rpChars:"Letters",phTake:"📷 Take photo",phPick:"🖼️ Choose from phone",phDemo:"Photo (demo)",rpTot:"Total",rpItem:"Item",rpQty:"Count",name:"Your name",nameH:"Type your name",go:"Continue",needName:"Please type your name.",given:"Name",givenH:"Type your name",sur:"Surname",surH:"Type your surname",needSur:"Please type your surname.",
 pinT:"Enter your PIN",pin:"PIN",pinWrong:"Wrong PIN. Try again.",pinLock:"Too many wrong PINs. Try again in %m min.",other:"Use a different name",
 setT:"Choose a PIN",setH:"4 to 6 numbers. You will use it every time.",pin2:"Type the PIN again",pinBad:"Use 4 to 6 numbers.",pinDiff:"The two PINs are not the same.",save:"Save",
 setupT:"First Admin setup",setupH:"You are the first user. Choose the Admin PIN.",
 waitT:"Waiting for approval",waitH:"%n, the Admin must approve you. Ask the Admin, then tap Check again.",check:"🔄 Check again",
 rejT:"Not approved",rejH:"The Admin did not approve this name. Ask the Admin.",blkT:"Blocked",blkH:"This name is blocked. Ask the Admin.",
 netT:"Internet needed",netH:"Connect to the internet once so the app can load the users.",retry:"🔄 Try again",loading:"Loading…",
-home:"Home",work:"Work",users:"Users",settings:"Settings",share:"Share app",syncNow:"🔄 Sync now",
+home:"Home",work:"Work",users:"Users",settings:"Settings",share:"Share app",shareWa:"💬 Send on WhatsApp",shareQr:"📷 Show QR code",shareMsg:"Here is the app:",syncNow:"🔄 Sync now",
 phT:"🧩 APP FEATURES GO HERE",phH:"This tab is a placeholder. Each app puts its own screens here.",exT:"Example note (demo)",exAdd:"Save note",fix:"✏️ Fix",fixT:"✏️ Fix a mistake (Admin)",fixSave:"💾 Save fix",fixOnly:"Only the Admin can fix a saved record.",fixed:"fixed by",can:"What I can do",canH:"Ticked = allowed. Ask the Admin to change it.",canEd:"✅ Allowed for",dupT:"Already asked - wait for Admin",dupH:"This name already asked once. Wait for the Admin. If you were approved, type your name and PIN to sign in.",canAdm:"⭐ Admin only: ✏️ Fix, 👥 Approve users",lkFix:"✏️ Fix",lkApp:"👥 Approve users",admOnly:"Admin only",canAll:"⭐ Admin: you can do everything.",noAccess:"You are not allowed to do this.",repT:"📊 Report",expT:"📤 Export",exNone:"No notes yet.",
 synced:"Synced",syncErr:"Sync problem",syncOff:"Sync not set up",offline:"Offline",last:"Last sync",
 pwT:"⚠️ %n change(s) not sent to the Sheet yet",pwOff:"No internet — they will be sent when you are online.",pwDel:"Tap 🔄 Sync now before deleting the app or clearing data, or these changes will be lost.",
@@ -218,14 +221,14 @@ logoutPend:"⚠️ %n change(s) are not sent yet. They stay on this phone and wi
 wipe:"🗑️ Clear this app on this phone",wipeQ:"Delete this app's data on this phone? Other apps are not touched.",wipePend:"⚠️ %n change(s) are NOT sent and will be LOST. Delete anyway?",
 draft:"Your unsaved text was kept.",ncT:"🔴 Not connected",ncH:"The app cannot reach the Sheet. Your work is kept on this phone and sent when it connects.",ncOff:"Sync link missing in this app. Tell the Admin."},
 fr:{
-hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Choisir dans le téléphone",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre nom",go:"Continuer",needName:"Écrivez votre nom.",
+hello:"Bonjour",reports:"Rapports",rpPick:"Choisir un rapport",rpToday:"Aujourd'hui",rpMonth:"Ce mois",rpDates:"Choisir les dates",rpFrom:"Du",rpTo:"Au",rpShow:"Afficher",rpXls:"📥 Télécharger Excel",rpPrint:"🖨️ Imprimer",rpBack:"⬅ Retour",rpNone:"Aucune donnée pour ces dates.",rpPeriod:"Période",rpDemo:"Notes par personne",rpDate:"Date",rpPerson:"Personne",rpNotes:"Notes",rpChars:"Lettres",phTake:"📷 Prendre une photo",phPick:"🖼️ Choisir dans le téléphone",phDemo:"Photo (démo)",rpTot:"Total",rpItem:"Élément",rpQty:"Nombre",name:"Votre nom",nameH:"Écrivez votre nom",go:"Continuer",needName:"Écrivez votre nom.",given:"Prénom",givenH:"Écrivez votre prénom",sur:"Nom",surH:"Écrivez votre nom",needSur:"Écrivez votre nom de famille.",
 pinT:"Entrez votre PIN",pin:"PIN",pinWrong:"PIN incorrect. Réessayez.",pinLock:"Trop de PIN erronés. Réessayez dans %m min.",other:"Utiliser un autre nom",
 setT:"Choisissez un PIN",setH:"4 à 6 chiffres. Vous l'utiliserez à chaque fois.",pin2:"Retapez le PIN",pinBad:"Utilisez 4 à 6 chiffres.",pinDiff:"Les deux PIN ne sont pas pareils.",save:"Enregistrer",
 setupT:"Configuration de l'Admin",setupH:"Vous êtes le premier utilisateur. Choisissez le PIN Admin.",
 waitT:"En attente d'approbation",waitH:"%n, l'Admin doit vous approuver. Demandez à l'Admin, puis touchez Vérifier.",check:"🔄 Vérifier",
 rejT:"Non approuvé",rejH:"L'Admin n'a pas approuvé ce nom. Demandez à l'Admin.",blkT:"Bloqué",blkH:"Ce nom est bloqué. Demandez à l'Admin.",
 netT:"Internet nécessaire",netH:"Connectez-vous une fois à internet pour charger les utilisateurs.",retry:"🔄 Réessayer",loading:"Chargement…",
-home:"Accueil",work:"Travail",users:"Utilisateurs",settings:"Réglages",share:"Partager l'app",syncNow:"🔄 Synchroniser",
+home:"Accueil",work:"Travail",users:"Utilisateurs",settings:"Réglages",share:"Partager l'app",shareWa:"💬 Envoyer sur WhatsApp",shareQr:"📷 Voir le code QR",shareMsg:"Voici l'application :",syncNow:"🔄 Synchroniser",
 phT:"🧩 LES FONCTIONS DE L'APP VONT ICI",phH:"Cet onglet est un emplacement. Chaque app y met ses écrans.",exT:"Note d'exemple (démo)",exAdd:"Enregistrer la note",fix:"✏️ Corriger",fixT:"✏️ Corriger une erreur (Admin)",fixSave:"💾 Enregistrer",fixOnly:"Seul l'Admin peut corriger un enregistrement.",fixed:"corrigé par",can:"Mes droits",canH:"Coché = autorisé. Demandez à l'Admin pour changer.",canEd:"✅ Autorisé pour",dupT:"Déjà demandé - attendez l'Admin",dupH:"Ce nom a déjà demandé. Attendez l'Admin. Si vous êtes accepté, tapez votre nom et PIN.",canAdm:"⭐ Admin seulement : ✏️ Corriger, 👥 Approuver",lkFix:"✏️ Corriger",lkApp:"👥 Approuver",admOnly:"Admin seulement",canAll:"⭐ Admin : vous pouvez tout faire.",noAccess:"Vous n'avez pas le droit de faire ceci.",repT:"📊 Rapport",expT:"📤 Exporter",exNone:"Pas encore de notes.",
 synced:"Synchronisé",syncErr:"Problème de synchro",syncOff:"Synchro non configurée",offline:"Hors ligne",last:"Dernière synchro",
 pwT:"⚠️ %n modification(s) pas encore envoyée(s) à la feuille",pwOff:"Pas d'internet — elles seront envoyées dès que vous serez en ligne.",pwDel:"Touchez 🔄 Synchroniser avant de supprimer l'application ou d'effacer les données, sinon ces modifications seront perdues.",
@@ -238,14 +241,14 @@ logoutPend:"⚠️ %n modification(s) pas encore envoyée(s). Elles restent sur 
 wipe:"🗑️ Effacer cette app sur ce téléphone",wipeQ:"Effacer les données de cette app sur ce téléphone ? Les autres apps ne sont pas touchées.",wipePend:"⚠️ %n modification(s) NON envoyée(s) seront PERDUES. Effacer quand même ?",
 draft:"Votre texte non enregistré a été gardé.",ncT:"🔴 Pas connecté",ncH:"L'app n'arrive pas à joindre la feuille. Votre travail reste sur ce téléphone et sera envoyé à la connexion.",ncOff:"Lien de synchro absent dans cette app. Prévenez l'Admin."},
 ar:{
-hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ اختر من الهاتف",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",go:"متابعة",needName:"من فضلك اكتب اسمك.",
+hello:"مرحبا",reports:"التقارير",rpPick:"اختر تقريرا",rpToday:"اليوم",rpMonth:"هذا الشهر",rpDates:"اختر التواريخ",rpFrom:"من",rpTo:"إلى",rpShow:"عرض",rpXls:"📥 تنزيل Excel",rpPrint:"🖨️ طباعة",rpBack:"⬅ رجوع",rpNone:"لا توجد بيانات لهذه التواريخ.",rpPeriod:"الفترة",rpDemo:"الملاحظات لكل شخص",rpDate:"التاريخ",rpPerson:"الشخص",rpNotes:"الملاحظات",rpChars:"الحروف",phTake:"📷 التقط صورة",phPick:"🖼️ اختر من الهاتف",phDemo:"صورة (تجربة)",rpTot:"المجموع",rpItem:"البند",rpQty:"العدد",name:"اسمك",nameH:"اكتب اسمك",go:"متابعة",needName:"من فضلك اكتب اسمك.",given:"الاسم",givenH:"اكتب اسمك",sur:"اسم العائلة",surH:"اكتب اسم العائلة",needSur:"من فضلك اكتب اسم العائلة.",
 pinT:"أدخل رمز PIN",pin:"PIN",pinWrong:"رمز خاطئ. حاول مرة أخرى.",pinLock:"رموز PIN خاطئة كثيرة. حاول مرة أخرى بعد %m دقيقة.",other:"استخدام اسم آخر",
 setT:"اختر رمز PIN",setH:"من 4 إلى 6 أرقام. ستستخدمه كل مرة.",pin2:"اكتب الرمز مرة أخرى",pinBad:"استخدم من 4 إلى 6 أرقام.",pinDiff:"الرمزان غير متطابقين.",save:"حفظ",
 setupT:"إعداد المسؤول الأول",setupH:"أنت أول مستخدم. اختر رمز المسؤول.",
 waitT:"بانتظار الموافقة",waitH:"%n، يجب أن يوافق المسؤول عليك. اسأل المسؤول ثم اضغط تحقق مرة أخرى.",check:"🔄 تحقق مرة أخرى",
 rejT:"غير موافق عليه",rejH:"لم يوافق المسؤول على هذا الاسم. اسأل المسؤول.",blkT:"محظور",blkH:"هذا الاسم محظور. اسأل المسؤول.",
 netT:"يلزم الإنترنت",netH:"اتصل بالإنترنت مرة واحدة ليتم تحميل المستخدمين.",retry:"🔄 حاول مرة أخرى",loading:"جار التحميل…",
-home:"الرئيسية",work:"العمل",users:"المستخدمون",settings:"الإعدادات",share:"مشاركة التطبيق",syncNow:"🔄 مزامنة الآن",
+home:"الرئيسية",work:"العمل",users:"المستخدمون",settings:"الإعدادات",share:"مشاركة التطبيق",shareWa:"💬 إرسال عبر واتساب",shareQr:"📷 عرض رمز QR",shareMsg:"هذا هو التطبيق:",syncNow:"🔄 مزامنة الآن",
 phT:"🧩 ميزات التطبيق توضع هنا",phH:"هذا التبويب مكان مخصص. كل تطبيق يضع شاشاته هنا.",exT:"ملاحظة مثال (تجربة)",exAdd:"حفظ الملاحظة",fix:"✏️ تصحيح",fixT:"✏️ تصحيح خطأ (المدير)",fixSave:"💾 حفظ التصحيح",fixOnly:"المدير فقط يمكنه تصحيح سجل محفوظ.",fixed:"صححه",can:"ما يمكنني فعله",canH:"المؤشَّر = مسموح. اطلب من المدير التغيير.",canEd:"✅ مسموح لـ",dupT:"تم الطلب - انتظر المدير",dupH:"هذا الاسم طلب من قبل. انتظر المدير. إذا تمت الموافقة، اكتب اسمك والرقم السري.",canAdm:"⭐ للمدير فقط: ✏️ تصحيح، 👥 قبول المستخدمين",lkFix:"✏️ تصحيح",lkApp:"👥 قبول المستخدمين",admOnly:"للمدير فقط",canAll:"⭐ المدير: يمكنك فعل كل شيء.",noAccess:"غير مسموح لك بهذا.",repT:"📊 تقرير",expT:"📤 تصدير",exNone:"لا توجد ملاحظات بعد.",
 synced:"تمت المزامنة",syncErr:"مشكلة في المزامنة",syncOff:"المزامنة غير مُعدة",offline:"غير متصل",last:"آخر مزامنة",
 pwT:"⚠️ %n تغيير لم يُرسل إلى الجدول بعد",pwOff:"لا يوجد إنترنت — سيتم الإرسال عند الاتصال.",pwDel:"اضغط 🔄 مزامنة الآن قبل حذف التطبيق أو مسح البيانات، وإلا ستضيع هذه التغييرات.",
@@ -273,7 +276,17 @@ window.TMC.T=T;window.TMC.t=t;
 const ADMIN_KEY=C.ADMIN_ALIASES[0];
 const NK=x=>{const n=String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[\s.]+/g,"");return C.ADMIN_ALIASES.indexOf(n)>=0?ADMIN_KEY:n};
 const clean=x=>String(x||"").trim().replace(/\s+/g," ");
-window.TMC.NK=NK;
+/* ==== BASE VER 17 NAME + SURNAME (Johan, 28 Nov 2026) ====
+   New join requests ask Name + Surname (both required). Saved display name is "Name Surname"
+   (trimmed, single spaces). Existing users are left as they are (no migration, no prompt). Re-sign-in
+   after reinstall still uses the GRV name-match rule (NK: lowercase, spaces/dots removed; Admin aliases
+   map to jakirsten). A stored one-word name, or a one-word Admin alias, may be typed in the Name box alone. */
+function joinName(g,s){return clean(clean(g)+" "+clean(s))}
+function splitLast(n){n=clean(n);if(!n)return{g:"",s:""};const i=n.lastIndexOf(" ");return i<0?{g:n,s:""}:{g:clean(n.slice(0,i)),s:clean(n.slice(i+1))}}
+function lastGiven(){const v=L.get("lastGiven");return v!=null&&v!==""?v:splitLast(L.get("lastName")||"").g}
+function lastSur(){const v=L.get("lastSur");return v!=null?v:splitLast(L.get("lastName")||"").s}
+function isOneWord(n){n=clean(n);return !!n&&!/\s/.test(n)}
+window.TMC.NK=NK;window.TMC.joinName=joinName;window.TMC.splitLast=splitLast;
 
 /* ---------------- Records + sync ---------------- */
 let R=L.j("recs",{}),dirty=L.j("dirty",{});
@@ -283,11 +296,50 @@ const all=kind=>Object.keys(R).map(k=>R[k]).filter(r=>r.kind===kind&&!r.del).map
 /* ADMIN FIX RULE: staff may only ADD. Changing/deleting an existing record (not "u") is Admin-only; the server enforces it too. */
 /* PERMISSIONS: the Admin ticks what each person may do (CONFIG.PERMS). Admin = everything. The server checks too. */
 function permsOf(u){return u&&Array.isArray(u.perms)?u.perms:(C.PERM_DEFAULT||[])}
-function can(p,u){u=u||me();return !!u&&(!!u.admin||permsOf(u).indexOf(p)>=0)}
+function can(p,u){u=u||me();return !!u&&(!!u.admin||isDep(u)||permsOf(u).indexOf(p)>=0)}
 function canKind(kind,what,u){const k=(C.PERM_KINDS||{})[kind];return !k||!k[what]||can(k[what],u)}
 function permLab(p){return p[lang]||p.en}
+/* ==== BASE VER 16 DEPUTY ADMIN (Johan via TMC Base, 28 Nov 2026) ====
+   Same rules as Fuel's Deputy (Elton). Flag deputy:1 on an ACTIVE non-Admin user, several allowed per app. Set / cleared ONLY by the MAIN Admin (Users: Make Deputy).
+   A Deputy is NOT u.admin. A Deputy can: approve and reject (remove) WAITING people, approve (ap 0 -> 1) and cancel (who / when / why kept) WAITING records,
+   view photos, see all reports and do all daily work. A Deputy can NOT: make or remove a Deputy, touch an Admin (or the main Admin), block / remove / reset an
+   active user, change ticks, fix records, change sync settings, or publish / update the app. No preset names: the main Admin picks Deputies in each app. ==== */
+function depFlag(u){return !!u&&(u.deputy===1||u.deputy===true||u.deputy==="1")}
+function isDep(u){return !!u&&!u.admin&&u.status==="active"&&depFlag(u)&&!isMain(u)&&NK(u.name)!==ADMIN_KEY}
+function canApproveUsers(u){u=u||me();return !!u&&(!!u.admin||isDep(u))}
+function sameExcept(a,b,skip){const c=o=>{const x=Object.assign({},o||{});skip.forEach(k=>delete x[k]);return JSON.stringify(Object.keys(x).sort().map(k=>[k,x[k]]))};return c(a)===c(b)}
+const apWait=d=>!!d&&(d.ap===0||d.ap==="0");
+/* user record writes: only the main Admin sets/clears Deputy; a Deputy may only approve a WAITING person (pending -> active, default ticks), never an alias of the main Admin */
+function depUOk(k,data){const m=me();if(!m)return true;const o=R[k]&&!R[k].del?R[k].data:null,od=depFlag(o),nd=depFlag(data);
+  if(od!==nd&&!isMain(m))return false;if(nd&&data&&(data.admin||isMain(data)||data.status!=="active"))return false;
+  if(m.admin||!o||String(o.id)===String(m.id)||!isDep(m))return true;
+  return o.status==="pending"&&!!data&&data.status==="active"&&!data.admin&&NK(data.name)!==ADMIN_KEY&&sameExcept(o,data,["status","perms"])}
+/* record approval by a Deputy: only ap 0 -> 1 (+ apBy / apAt / apWhy), nothing else changes */
+function depApOk(kind,o,n){return isDep(me())&&kind!=="u"&&apWait(o)&&!!n&&n.ap===1&&n.apBy===me().name&&sameExcept(o,n,["ap","apBy","apAt","apWhy"])}
+function depTok(u){return u.admin?canFix():!!(sTok()||!sCode())}
+function depApprove(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const r=R[kind+":"+id];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  const d=Object.assign({},r.data,{ap:1,apBy:u.name,apAt:new Date().toISOString()});if(why)d.apWhy=String(why).slice(0,160);
+  return put(kind,id,d)===false?{ok:false,error:"refused"}:{ok:true}}
+function depCancel(kind,id,why){const u=me();if(!u||!(u.admin||isDep(u))||kind==="u"||!depTok(u))return {ok:false,error:"admin_only"};
+  const k=kind+":"+id,r=R[k];if(!r||r.del||!apWait(r.data))return {ok:false,error:"not_waiting"};
+  why=String(why||"").replace(/\s+/g," ").trim().slice(0,160);if(!why)return {ok:false,error:"need_reason"};
+  if(updLock){toast(t("updGo"));return {ok:false,error:"updating"}}
+  const d=Object.assign({},r.data,{cx:1,cxBy:u.name,cxAt:new Date().toISOString(),cxWhy:why});
+  R[k]={kind:kind,id:String(id),u:Math.max(Date.now(),r.u+1),del:1,data:d};dirty[k]=1;saveR();syncSoon();return {ok:true}}
+function depCtl(u,m){return isMain(m)&&u&&u.status==="active"&&!u.admin&&!isMain(u)?`<button type="button" class="sm dep${depFlag(u)?" on":""}" data-dep="${esc(u.id)}" data-on="${depFlag(u)?0:1}" id="depB_${esc(u.id)}">🎖️ ${esc(t(depFlag(u)?"depRem":"depT"))}</button>`:""}
+function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return false}const u=Object.assign({},users().find(x=>x.id===uid));
+  if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
+  const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
+{const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
+Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Make Deputy",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Nommer adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"تعيين كنائب",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+if(T.af)Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Maak Adjunk",depRem:"Verwyder Adjunk",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
+Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel});
+/* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 function canFix(){const m=me();return !!(m&&m.admin)}
-function put(kind,id,data){if(window.TMC.updLock&&TMC.updLock()){toast(t("updGo"));return false}/* VER 13 (base VER 11): no saves while the app updates itself */const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}/* v11: main Admin never demoted, blocked or renamed (PIN reset still ok) */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
+function put(kind,id,data){if(window.TMC.updLock&&TMC.updLock()){toast(t("updGo"));return false}/* VER 13 (base VER 11): no saves while the app updates itself */const k=kind+":"+id;if(kind==="u"&&R[k]&&!R[k].del&&isMain(R[k].data)&&!mainKept(data)){toast(t("dscMain"));return false}/* v11: main Admin never demoted, blocked or renamed (PIN reset still ok) */if(kind==="u"&&!depUOk(k,data)){toast(t("depNo"));return false}/* VER 16 */if(kind!=="u"&&R[k]&&!R[k].del&&!canFix()&&!depApOk(kind,R[k].data,data)){alert(t("fixOnly"));return false}if(kind!=="u"&&!R[k]&&!canKind(kind,"add")){alert(t("noAccess"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:0,data:data};dirty[k]=1;saveR();syncSoon();}
 function remove(kind,id){if(window.TMC.updLock&&TMC.updLock()){toast(t("updGo"));return false}/* VER 13 (base VER 11): no saves while the app updates itself */const k=kind+":"+id;if(kind==="u")return false;if(kind!=="u"&&!canFix()){alert(t("fixOnly"));return false}const u=Math.max(Date.now(),R[k]?R[k].u+1:0);R[k]={kind:kind,id:String(id),u:u,del:1,data:null};dirty[k]=1;saveR();syncSoon();}
 /* fix(): Admin changes one field; old value, Admin name and time are kept in data._fix (audit column) and the server "Fix log" tab. */
 function fix(kind,id,field,val){if(!canFix())return false;const k=kind+":"+id,r=R[k];if(!r||r.del)return false;const d=Object.assign({},r.data),old=d[field];if(String(old)===String(val))return true;
@@ -316,14 +368,14 @@ let relog=null,relogNo=0,force={};
 function syncNow(){
   // token phone signed in offline (or token lost): get a new token with this phone's own stored PIN hash
   // VER 11 (base VER 7): an Admin on a team-code phone also fetches its own token, so its Block/Reject removals count as Admin. If that fails, it keeps syncing by code.
-  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&adm.admin&&adm.pinH&&!relogNo;
+  const adm=me(),codeAdm=!tokMode()&&sUrl()&&sCode()&&adm&&(adm.admin||isDep(adm))&&adm.pinH&&!relogNo;
   if((tokMode()||codeAdm)&&!sTok()){const u=me();if(!u||!u.pinH)return Promise.resolve(false);
     if(!relog)relog=api({action:"login",id:u.id,pinH:u.pinH}).then(j=>{relog=null;if(j&&j.ok){L.set("tok",j.token);return syncNow()}if(codeAdm){relogNo=1;return syncNow()}if(j&&j.error!=="locked"){signOut();render()}return false},()=>{relog=null;if(codeAdm){relogNo=1;return syncNow()}syncSoon(30000);return false});
     return relog}
   if(!syncOn())return Promise.resolve(false);
   if(busy)return busy;
-  const keys=Object.keys(dirty),sent={};
-  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
+  const keys=Object.keys(dirty),sent={},dS=[];
+  const changes=keys.map(k=>{const r=R[k];sent[k]=r.u;if(isDep(adm)&&((r.kind==="u"&&String(r.id)!==String(adm.id))||(r.kind!=="u"&&r.data&&(r.data.apBy===adm.name&&r.data.ap===1||r.del&&r.data.cx===1))))dS.push(k);return {kind:r.kind,id:r.id,u:r.u,del:r.del,data:r.data}});
   sState="busy";paintSync();
   busy=fetch(sUrl(),{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"sync",code:sTok()?undefined:(sCode()||undefined),token:sTok()||undefined,device:dev,since:+(L.get("since")||0),changes:changes})})
   .then(r=>r.json()).then(j=>{
@@ -335,7 +387,8 @@ function syncNow(){
       let d=s.data;if(typeof d==="string"){try{d=d?JSON.parse(d):null}catch(e){d=null}}if(s.kind==="u"&&(s.del||!d)&&loc&&!loc.del&&!(s.del&&d&&d.discarded===1))return;if(s.kind==="u"&&d&&!d.pinH&&d.hasPin&&!d.pinReset&&loc&&loc.data&&loc.data.pinH){d.pinH=loc.data.pinH;d.salt=loc.data.salt}R[k]={kind:s.kind,id:String(s.id),u:u,del:s.del?1:0,data:d}});
     L.set("since",String(j.now||Date.now()));L.set("lastOk",String(Date.now()));saveR();fails=0;sState="ok";netBad=false;
     /* VER 11: the server refused a removal (not Admin token / self / last Admin): say why and take the server copy back */
-    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
+    if(j.refused&&Array.isArray(j.refusedDiscard)&&j.refusedDiscard.length){j.refusedDiscard.forEach(id=>{if(!dirty["u:"+id])force["u:"+id]=1});L.set("since","0");toast(t(j.refusedWhy==="deputy"?"depNo":j.refusedWhy==="main_admin"?"dscMain":j.refusedWhy==="last_admin"?"dscLast":j.refusedWhy==="self"?"dscSelf":"dscTok"));syncSoon(200)}
+    else if(dS.length&&(!j.dep||j.refusedWhy==="deputy")){dS.forEach(k=>{if(!dirty[k])force[k]=1});L.set("since","0");toast(t("depSrv"));syncSoon(200)}  /* VER 16: server without the Deputy update -> take the server copy back */
     return true})
   .catch(e=>{fails++;sState="err";netBad=true;syncSoon(navigator.onLine?Math.min(120000,5000*Math.pow(2,fails-1)):60000);return false})
   .then(ok=>{busy=null;paintSync();try{onData()}catch(e){console.warn(e)}if(ok&&pending())syncSoon(300);return ok});
@@ -379,14 +432,14 @@ function render(){
   const u=me();
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
-  if(tab==="users"&&!u.admin)tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
+  if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="tBox"><div class="t">${esc(C.SHORT)}</div><div class="ver" id="verLab">v${esc(C.VER)}</div></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();
 }
 /* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
-function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧳"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(u.admin?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
+function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧳"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
 function workOk(u){return (C.PERMS||[]).length===0||["view","add","reports","export"].some(p=>can(p,u))}
 function navBtn(k,ic,n){return `<button type="button" data-tab="${k}" class="${tab===k?"on":""}"><span class="ticon">${ic}</span><span class="tlab">${esc(t(k))}</span>${n?`<span class="badge">${n}</span>`:""}</button>`}
@@ -403,7 +456,7 @@ function signinHTML(){
   if(f.s==="gone")return card(`<h2 id="goneT">❌ ${esc(t("goneT"))}</h2><p class="hint" style="font-size:18px">${esc(t("goneH"))}</p><button type="button" id="fAgain" style="min-height:60px">${esc(t("again"))}</button><button type="button" class="sec" id="fOther" style="min-height:60px">${esc(t("other"))}</button>`);
   if(f.s==="rej")return card(`<h2>❌ ${esc(t("rejT"))}</h2><p class="hint">${esc(t("rejH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
   if(f.s==="blk")return card(`<h2>⛔ ${esc(t("blkT"))}</h2><p class="hint">${esc(t("blkH"))}</p><button type="button" class="sec" id="fOther">${esc(t("other"))}</button>`);
-  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("nameH"))}" value="${esc(L.get("lastName")||"")}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
+  return `<div class="full tmcS" style="--tmcS-c:${esc(C.COLOR)};--tmcS-cd:${esc(C.COLOR_DARK)}"><div class="signin"><div class="card"><img class="tmcS-logo logo" src="icons/icon-192.png" width="84" height="84" alt=""><h2 class="tmcS-t">${esc(C.NAME)}</h2><select id="langSel" class="tmcS-lang" aria-label="Language">${["en","fr","ar"].map(l=>`<option value="${l}"${l===lang?" selected":""}>🌐 ${l==="en"?"English":l==="fr"?"Français":"العربية"}</option>`).join("")}</select><label class="tmcS-lab" for="fName">${esc(t("given"))}</label><input id="fName" class="tmcS-name" name="${C.APP_ID}-who" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("givenH"))}" value="${esc(lastGiven())}" aria-label="${esc(t("given"))}"><label class="tmcS-lab" for="fSur">${esc(t("sur"))}</label><input id="fSur" class="tmcS-name tmcS-sur" name="${C.APP_ID}-sur" type="text" autocomplete="off" autocapitalize="words" spellcheck="true" autocorrect="on" data-lpignore="true" data-1p-ignore="true" placeholder="${esc(t("surH"))}" value="${esc(lastSur())}" aria-label="${esc(t("sur"))}"><p class="err tmcS-err" id="fErr"></p><button type="button" id="fName2" class="tmcS-go">${esc(t("go"))}</button>${insHTML()}</div><div id="ncW" class="bar ncW ncBox" role="alert"></div></div></div>`;
 }
 function err(m){const e=$("fErr");if(e){e.textContent=m;e.style.display="block"}}
 function bindCommon(){
@@ -415,8 +468,10 @@ function bindSignin(){
   bindCommon();
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
   on("fOther",()=>{flow=null;render()});
-  on("fName2",()=>startName($("fName").value));
-  const n=$("fName");if(n)n.onkeydown=e=>{if(e.key==="Enter")startName(n.value)};
+  on("fName2",()=>startFromBoxes());
+  const n=$("fName"),su=$("fSur");
+  if(n)n.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();if(su&&!clean(su.value))su.focus();else startFromBoxes()}};
+  if(su)su.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();startFromBoxes()}};
   on("fRetry",()=>startName(flow.name));
   on("fCheck",()=>{if(tokMode())return srvLookup(flow.name,false);const nm=flow.name;syncNow().then(()=>{const K=NK(nm);if(!users().some(u=>NK(u.name)===K)){flow={s:"gone",name:nm};return render()}lookup(nm)})});  // VER 7: request discarded → offer a fresh one
   on("fAgain",()=>startName(flow.name));
@@ -424,26 +479,30 @@ function bindSignin(){
   const p=$("fPin");if(p){p.focus();p.onkeydown=e=>{if(e.key==="Enter")(flow.s==="pin"?checkPin:setPin)()}}
 }
 /* VER 4 token flow: ask the script who this name is (works on a fresh phone with no code) */
-async function startName(raw){
+/* VER 17: startFromBoxes reads Name + Surname; new requests need both; one-word re-sign-in / Admin alias may omit surname. */
+function startFromBoxes(){const g=clean(($("fName")||{}).value),s=clean(($("fSur")||{}).value);if(!g)return err(t("needName"));if(!s){L.set("lastGiven",g);L.set("lastSur","");L.set("lastName",g);return startName(g,{needSurIfNew:true})}const name=joinName(g,s);L.set("lastGiven",g);L.set("lastSur",s);L.set("lastName",name);return startName(name)}
+function needSurBack(){flow=null;render();return err(t("needSur"))}
+async function startName(raw,opt){
   const name=clean(raw);if(!name)return err(t("needName"));
-  L.set("lastName",name);
-  if(tokMode())return srvLookup(name,true);
+  const needSur=!!(opt&&opt.needSurIfNew);
+  if(!needSur)L.set("lastName",name);
+  if(tokMode())return srvLookup(name,!needSur,{needSurIfNew:needSur});
   // fresh phone / reinstall: pull everything from the Sheet BEFORE matching the name
   if(syncOn()&&!(+(L.get("since")||0)>0)){flow={s:"loading",name:name};render();await syncNow();
     if(!(+(L.get("since")||0)>0)&&!users().length){flow={s:"net",name:name};render();return}}
   lookup(name);
 }
-async function srvLookup(name,reg){
+async function srvLookup(name,reg,opt){
   flow={s:"loading",name:name};render();
   let j;try{j=await api({action:"status",name:name});if(j&&j.ok&&j.state==="none"&&reg)j=await api({action:"register",name:name})}catch(e){j=null}
-  if(!j||!j.ok){if(users().length)return lookup(name,true);flow={s:"net",name:name};return render()}
+  if(!j||!j.ok){if(users().length)return lookup(name,true,opt&&opt.needSurIfNew);flow={s:"net",name:name};return render()}
   const st=j.state;
   if(st==="active"){const u=users().find(x=>x.id===j.id)||{id:j.id,name:j.name};flow={s:j.hasPin?"pin":"set",u:Object.assign({},u,{name:j.name,salt:j.salt||u.salt}),name:name,srv:1};return render()}
   if(st==="setup"){flow={s:"set",setup:true,u:{id:"",name:C.ADMIN_NAME},name:name,srv:1};return render()}
   if(st==="blocked"){flow={s:"blk",name:name};return render()}
   if(st==="rejected"){flow={s:"rej",name:name};return render()}
   if(st==="dup"||(st==="pending"&&j.other)){flow={s:"dup",name:name,srv:1};return render()}  // ONE request per name per app
-  if(st==="none"&&!reg){flow={s:"gone",name:name};return render()}  // VER 7: the Admin discarded this request
+  if(st==="none"&&!reg){if(opt&&opt.needSurIfNew)return needSurBack();flow={s:"gone",name:name};return render()}  // VER 7: discarded; VER 17: one-word new request → need surname
   flow={s:"wait",name:name,srv:1};render();
 }
 async function gotToken(j,u){
@@ -453,8 +512,8 @@ async function gotToken(j,u){
   if(!me_.pinH&&u&&u.pinH){me_.pinH=u.pinH;me_.salt=u.salt;saveR()}
   L.set("uid",me_.id);L.set("uok",me_.id+":"+me_.pinH);tab="home";flow=null;render();
 }
-function lookup(name,localOnly){
-  if(tokMode()&&!localOnly)return srvLookup(name,true);
+function lookup(name,localOnly,needSur){
+  if(tokMode()&&!localOnly)return srvLookup(name,!needSur,{needSurIfNew:!!needSur});
   const K=NK(name),all_=users().filter(u=>NK(u.name)===K),ok=all_.filter(approved);
   if(ok.length===1){if(!ok[0].pinH&&ok[0].hasPin&&!tokMode()&&navigator.onLine&&!localOnly)return srvLookup(name,true);if((tokMode()||ok[0].hasPin)&&!ok[0].pinH){flow={s:"net",name:name};return render()}  // token phones only hold their own PIN hash
     flow={s:ok[0].pinH?"pin":"set",u:ok[0],name:name};return render()}
@@ -463,6 +522,8 @@ function lookup(name,localOnly){
     if(all_.some(u=>u.status==="rejected")){flow={s:"rej",name:name};return render()}
     if(!hasAdmin()&&K===ADMIN_KEY){flow={s:"set",setup:true,u:{id:"u"+Date.now(),name:C.ADMIN_NAME,status:"active",admin:1,dev:dev,at:new Date().toISOString()},name:name};return render()}
   }
+  // VER 17: a brand-new one-word name is not a join request — ask for the surname
+  if(needSur&&isOneWord(name)&&K!==ADMIN_KEY&&!users().some(u=>NK(u.name)===K))return needSurBack();
   // no single approved match (none, or 2+ sharing the key): a normal approval request
   if(tokMode()){flow={s:"net",name:name};return render()}  // token phones register on the server only
   const own=users().find(u=>u.status==="pending"&&NK(u.name)===K&&(ok.length<2||(u.dev===dev&&clean(u.name).toLowerCase()===name.toLowerCase())));
@@ -494,6 +555,8 @@ async function setPin(){
 function viewHTML(u){
   if(tab==="work")return workHTML(u);
   if(tab==="users")return usersHTML(u);
+  if(tab==="settings"&&shareQr)return shareQrHTML();
+  if(tab==="settings"&&syncScr)return syncHTML(u);
   if(tab==="settings")return settingsHTML(u);
   if(tab==="can")return canHTML(u);
   if(tab==="reports")return repScreenHTML(u);
@@ -568,7 +631,7 @@ function repScreenHTML(u){
  return `<div class="box noPr" id="rpPick"><div class="rpBar">${[["today","rpToday"],["month","rpMonth"],["pick","rpDates"]].map(([k,l])=>`<button type="button" class="sec${rp.p===k?" on":""}" data-rpp="${k}">${esc(t(l))}</button>`).join("")}</div>
  ${rp.p==="pick"?`<div class="rpDates"><div><label for="rpF">${esc(t("rpFrom"))}</label><input type="date" id="rpF" value="${esc(f)}"></div><div><label for="rpT">${esc(t("rpTo"))}</label><input type="date" id="rpT" value="${esc(to)}"></div></div><button type="button" id="rpGo">${esc(t("rpShow"))}</button>`:""}</div>
  <div class="box" id="rpOut">${repTable(def,D)}</div>
- <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button><button type="button" class="sec rpBk" id="rpBack">${esc(t("rpBack"))}</button></div>`}
+ <div class="rpAct noPr">${canXlsU(u)?`<button type="button" class="rpXls" id="rpXls">${esc(t("rpXls"))}</button>`:""}<button type="button" class="sec" id="rpPrint">${esc(t("rpPrint"))}</button></div>`}
 function canXlsU(u){return repOk(u)}
 function bindRep(u){const on=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{rp.id=b.dataset.rp;render()});
@@ -584,21 +647,21 @@ Object.assign(window.TMC,{addReport:addReport,REPORTS:REPORTS,XL:XL,repXlsx:repX
    TMC Rotation: trips (group + numbered legs), import of Shaun's
    "Rotation Cycle" emails (.txt/.html/.docx), report in Shaun's style (email + .docx).
    Kinds: "tr" trips, "v" vehicles, "al" name/place lookups. (v10: demo "x" notes box removed.) */
-Object.assign(T.en,{work:"Trips",tNew:"New trip",tImp:"Import",tRep:"Report",tMore:"Lists",tUp:"Coming trips",tHist:"History",tNone:"No trips yet.",
+Object.assign(T.en,{work:"Trips",tNew:"New trip",tImp:"Import",tRep:"Report",tMore:"Lists",tUp:"Coming trips",tHist:"History",tNone:"No trips yet.",tSched:"Schedule",
  tGroup:"Passengers (max 9)",tDrv:"🚗 Driver",tPAdd:"➕ Add passenger…",tPFull:"Full: 9 passengers is the most. Remove one to add another.",tDNone:"— Pick driver —",t2v:"2nd vehicle",tYes:"Yes",tNo:"No",tLeg:"Leg",tFrom:"From",tTo:"To",tD1:"Date",tD2:"2nd date (overnight)",tMode:"How",tVeh:"Vehicle",tFlt:"Flight no. / time",tWho:"Only these people (optional)",tAll:"Total team",
  tAddLeg:"➕ Add leg",tDelLeg:"🗑️ Remove leg",tSave:"💾 Save trip",tDel:"🗑️ Delete trip",tDelQ:"Delete this trip?",tBack:"⬅️ Back",tNote:"Note",
  mRoad:"🚙 Road",mCharter:"🛩️ Charter",mAir:"✈️ Airline",mNone:"—",
  iPaste:"Paste the email here",iFile:"📎 Choose file (.txt .html .docx)",iRead:"🔍 Read",iFound:"Found %n trip(s)",iSave:"💾 Save %n trip(s)",iNone:"No trips found. Check the text.",iDup:"already saved",iDone:"Saved %n trip(s).",
  rPick:"Trips in the report",rHello:"Greeting",rIntro:"First line",rFrom:"Your name",rMake:"📝 Make report",rTitle:"Title",rCopy:"📋 Copy",rDocx:"⬇️ Word file",rCopied:"Copied. Paste it into the email.",rDrv:"Driver",
  vT:"Vehicles",vAdd:"➕ Add vehicle",nT:"Names and places",nA:"Written as",nC:"Means",nAdd:"➕ Add",src:"From"});
-Object.assign(T.fr,{work:"Voyages",tNew:"Nouveau voyage",tImp:"Importer",tRep:"Rapport",tMore:"Listes",tUp:"Voyages à venir",tHist:"Historique",tNone:"Pas encore de voyages.",
+Object.assign(T.fr,{work:"Voyages",tNew:"Nouveau voyage",tImp:"Importer",tRep:"Rapport",tMore:"Listes",tUp:"Voyages à venir",tHist:"Historique",tNone:"Pas encore de voyages.",tSched:"Programme",
  tGroup:"Passagers (max 9)",tDrv:"🚗 Chauffeur",tPAdd:"➕ Ajouter un passager…",tPFull:"Complet : 9 passagers au maximum. Retirez-en un pour en ajouter un autre.",tDNone:"— Choisir le chauffeur —",t2v:"2e véhicule",tYes:"Oui",tNo:"Non",tLeg:"Étape",tFrom:"De",tTo:"À",tD1:"Date",tD2:"2e date (nuit)",tMode:"Comment",tVeh:"Véhicule",tFlt:"Vol / heure",tWho:"Seulement ces personnes (option)",tAll:"Toute l'équipe",
  tAddLeg:"➕ Ajouter une étape",tDelLeg:"🗑️ Retirer l'étape",tSave:"💾 Enregistrer",tDel:"🗑️ Supprimer le voyage",tDelQ:"Supprimer ce voyage ?",tBack:"⬅️ Retour",tNote:"Note",
  mRoad:"🚙 Route",mCharter:"🛩️ Charter",mAir:"✈️ Vol",mNone:"—",
  iPaste:"Collez l'e-mail ici",iFile:"📎 Choisir un fichier (.txt .html .docx)",iRead:"🔍 Lire",iFound:"%n voyage(s) trouvé(s)",iSave:"💾 Enregistrer %n voyage(s)",iNone:"Aucun voyage trouvé. Vérifiez le texte.",iDup:"déjà enregistré",iDone:"%n voyage(s) enregistré(s).",
  rPick:"Voyages du rapport",rHello:"Salutation",rIntro:"Première ligne",rFrom:"Votre nom",rMake:"📝 Faire le rapport",rTitle:"Titre",rCopy:"📋 Copier",rDocx:"⬇️ Fichier Word",rCopied:"Copié. Collez-le dans l'e-mail.",rDrv:"Chauffeur",
  vT:"Véhicules",vAdd:"➕ Ajouter",nT:"Noms et lieux",nA:"Écrit",nC:"Veut dire",nAdd:"➕ Ajouter",src:"Source"});
-Object.assign(T.ar,{work:"الرحلات",tNew:"رحلة جديدة",tImp:"استيراد",tRep:"تقرير",tMore:"القوائم",tUp:"الرحلات القادمة",tHist:"السجل",tNone:"لا توجد رحلات بعد.",
+Object.assign(T.ar,{work:"الرحلات",tNew:"رحلة جديدة",tImp:"استيراد",tRep:"تقرير",tMore:"القوائم",tUp:"الرحلات القادمة",tHist:"السجل",tNone:"لا توجد رحلات بعد.",tSched:"جدول المناوبة",
  tGroup:"الركاب (9 كحد أقصى)",tDrv:"🚗 السائق",tPAdd:"➕ أضف راكبًا…",tPFull:"ممتلئ: 9 ركاب كحد أقصى. احذف واحدًا لإضافة آخر.",tDNone:"— اختر السائق —",t2v:"المركبة الثانية",tYes:"نعم",tNo:"لا",tLeg:"مرحلة",tFrom:"من",tTo:"إلى",tD1:"التاريخ",tD2:"التاريخ الثاني (ليلة)",tMode:"الوسيلة",tVeh:"المركبة",tFlt:"رقم الرحلة / الوقت",tWho:"هؤلاء فقط (اختياري)",tAll:"كل الفريق",
  tAddLeg:"➕ إضافة مرحلة",tDelLeg:"🗑️ حذف المرحلة",tSave:"💾 حفظ الرحلة",tDel:"🗑️ حذف الرحلة",tDelQ:"حذف هذه الرحلة؟",tBack:"⬅️ رجوع",tNote:"ملاحظة",
  mRoad:"🚙 طريق",mCharter:"🛩️ طائرة خاصة",mAir:"✈️ طيران",mNone:"—",
@@ -834,7 +897,7 @@ addReport({id:"people",title:{en:"Trips per person",fr:"Voyages par personne",ar
 let wv="list",edit=null,imp=null,rep=null,repSel=null,impMsg="";
 const go_=v=>{wv=v;render();try{scrollTo(0,0)}catch(e){}};
 /* 📅 Schedule (Shaun's stages, Name & Surname, Word) also opens from the 📊 Reports list */
-window.TMC.repExtra=u=>workOk(u)&&can("reports")?`<button type="button" class="sec" id="rpSched">📅 Schedule – ${esc(t("tRep"))}</button>`:"";
+window.TMC.repExtra=u=>workOk(u)&&can("reports")?`<button type="button" class="sec" id="rpSched">📅 ${esc(t("tSched"))} – ${esc(t("tRep"))}</button>`:"";
 window.TMC.repExtraBind=()=>{const b=$("rpSched");if(b)b.onclick=()=>{repSel=null;backRep=1;tab="work";go_("rep")}};let backRep=0;
 const modeIc={road:"🚙",charter:"🛩️",air:"✈️"};
 function tripCard(x){const tg=canFix()?"button":"div";return `<${tg}${tg==="button"?' type="button"':""} class="box trip" data-trip="${esc(x.id)}"><b class="tg">${esc(x.group.join("/")||"?")}</b>
@@ -865,7 +928,7 @@ function legHTML(l,i){const V=vehicles();return `<div class="box leg" data-leg="
  <button type="button" class="sec lX">${esc(t("tDelLeg"))}</button></div>`}
 function editHTML(){const x=edit;return `<button type="button" class="sec" id="eBack">${esc(t("tBack"))}</button><div class="box"><label for="ePick">${esc(t("tGroup"))}</label><input type="hidden" id="eGroup" value="${esc(x.group.join("/"))}"><div id="eChips">${x.group.map((g,i)=>`<div class="pchip"><span>${esc(fullName(g))}</span><button type="button" class="red pX" data-i="${i}" aria-label="Remove">✕</button></div>`).join("")}</div>${x.group.length>=9?`<p id="pFull" class="pFull">⛔ ${esc(t("tPFull"))}</p>`:`<select id="ePick" class="big pPick"><option value="">${esc(t("tPAdd"))}</option>${staffAll().filter(n=>!x.group.includes(n)&&n!==x.driver).map(n=>`<option value="${esc(n)}">${esc(fullName(n))}</option>`).join("")}</select>`}<label for="eDrv">${esc(t("tDrv"))}</label><select id="eDrv" class="big pPick"><option value="">${esc(t("tDNone"))}</option>${staffAll().filter(n=>!x.group.includes(n)).map(n=>`<option value="${esc(n)}"${x.driver===n?" selected":""}>${esc(fullName(n))}</option>`).join("")}</select>
  <label>${esc(t("t2v"))}</label><div class="seg sv" id="e2v"><button type="button" class="sec${x.secondVeh?" on":""}" data-sv="1">${esc(t("tYes"))}</button><button type="button" class="sec${x.secondVeh?"":" on"}" data-sv="0">${esc(t("tNo"))}</button></div>
- <label for="eSched">Schedule</label><input type="text" id="eSched" list="schL" value="${esc(x.sched||"")}" placeholder="${esc(nextSched())}"><datalist id="schL">${schedList(trips()).filter(n=>n!=="Earlier trips").map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+ <label for="eSched">${esc(t("tSched"))}</label><input type="text" id="eSched" list="schL" value="${esc(x.sched||"")}" placeholder="${esc(nextSched())}"><datalist id="schL">${schedList(trips()).filter(n=>n!=="Earlier trips").map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
  <label for="eNote">${esc(t("tNote"))}</label><textarea id="eNote" rows="2">${esc(x.note||"")}</textarea>${x.src?`<p class="hint">${esc(t("src"))}: ${esc(x.src)}</p>`:""}</div>
  <datalist id="plc">${placeList().map(p=>`<option value="${esc(p)}">`).join("")}</datalist>
  ${x.legs.map(legHTML).join("")}<button type="button" class="sec" id="eAddLeg">${esc(t("tAddLeg"))}</button><button type="button" id="eSave">${esc(t("tSave"))}</button>${canFix()&&trips().some(o=>o.id===x.id)?`<button type="button" class="red" id="eDel">${esc(t("tDel"))}</button>`:""}`}
@@ -879,7 +942,7 @@ function impHTML(){const r=imp||[];return `<button type="button" class="sec" id=
 function repHTML(){const T_=trips(),d=today(),SL=schedList(T_);const o=rep||{title:""};rep=o;
   if(!repSel){o.sched=o.sched||SL[0]||"";repSel={};T_.filter(x=>schedOf(x)===o.sched).forEach(x=>repSel[x.id]=1)}
   const sel=T_.filter(x=>repSel[x.id]),m=schedModel(sel,o);
-  return `<button type="button" class="sec" id="eBack">${esc(t("tBack"))}</button><div class="box"><label for="rSched"><b>📅 Schedule</b></label><select id="rSched" class="big" style="font-size:20px;min-height:56px;width:100%">${SL.map(n=>`<option value="${esc(n)}"${n===o.sched?" selected":""}>${esc(n)}</option>`).join("")}</select></div>
+  return `<button type="button" class="sec" id="eBack">${esc(t("tBack"))}</button><div class="box"><label for="rSched"><b>📅 ${esc(t("tSched"))}</b></label><select id="rSched" class="big" style="font-size:20px;min-height:56px;width:100%">${SL.map(n=>`<option value="${esc(n)}"${n===o.sched?" selected":""}>${esc(n)}</option>`).join("")}</select></div>
   <div class="box rep" id="repOut">${schedHtml(m)}</div><button type="button" id="rCopy">${esc(t("rCopy"))}</button>${can("export")?`<button type="button" class="sec" id="rDocx">${esc(t("rDocx"))}</button>`:""}<p class="hint" id="rMsg"></p>
   <details class="box"><summary>${esc(t("rPick"))}</summary>${T_.slice().reverse().map(x=>`<label class="chk"><input type="checkbox" class="repC" data-id="${esc(x.id)}"${repSel[x.id]?" checked":""}> ${esc(x.group.join("/"))} · ${esc(fmtShort(x.legs[0]&&x.legs[0].d1))}</label>`).join("")}
   <label for="rTitle">${esc(t("rTitle"))}</label><input type="text" id="rTitle" value="${esc(o.title||m.title)}"></details>`}
@@ -924,6 +987,7 @@ function bindWork(u){const on=(id,f)=>{const b=$(id);if(b)b.onclick=f};
 function markDup(){const S={};trips().forEach(x=>S[sig(x)]=1);(imp||[]).forEach(x=>{x.dup=!!S[sig(x)]})}
 /* ==================== APP FEATURES END ==================== */
 function canHTML(u){
+  if(isDep(u))return `<div class="box depBox" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p><b>🎖️ ${esc(t("depT"))}</b></p><p class="hint">${esc(t("depH"))}</p></div>`;
   if(u.admin)return `<div class="box"><h2>✅ ${esc(t("can"))}</h2><p><b>${esc(t("canAll"))}</b></p></div>`;
   return `<div class="box" id="canBox"><h2>✅ ${esc(t("can"))}</h2><p class="hint">${esc(t("canH"))}</p>${(C.PERMS||[]).map(p=>`<div class="canR ${can(p.id,u)?"yes":"no"}" data-cp="${esc(p.id)}"><span class="ci">${can(p.id,u)?"✅":"⬜"}</span><span>${esc(p.icon)} ${esc(permLab(p))}</span></div>`).join("")}<p class="hint">${esc(t("canAdm"))}</p></div>`;
 }
@@ -935,13 +999,13 @@ function permTicks(u){
 let openU=null; // Admin users list: which person is open (list form like Purchases)
 function usersHTML(me_){
   const U=users(),lab={pending:t("pend"),active:t("act"),rejected:t("rej"),blocked:t("blk")};
-  const sum=u=>u.admin?"⭐ "+t("admin"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
+  const sum=u=>u.admin?(isMain(u)?"🛡️ ":"")+"⭐ "+t("admin"):isDep(u)?"🎖️ "+t("depT"):((C.PERMS||[]).filter(p=>can(p.id,u)).map(p=>p.icon+" "+permLab(p)).join(" · ")||"—");
   const ico={pending:"⏳",active:"🟢",rejected:"⛔",blocked:"🚫"};
   const row=u=>{const o=openU===u.id||u.status==="pending";return `<div class="urow ulr" data-uid="${esc(u.id)}" style="display:block;padding:0;border:0"><button type="button" class="uli" data-open="${esc(u.id)}"><span class="ui">${ico[u.status]||"👤"}</span><span class="ut"><span class="n">${esc(u.name)}</span> <span class="st ${esc(u.status)}">${esc(lab[u.status]||u.status)}</span><small>${esc(sum(u))}</small></span><span class="ch">${o?"⌄":"›"}</span></button>${o?`<div class="uopen"><div class="acts">
-   ${u.status==="pending"?`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button>${isMain(u)?"":`<button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`}`:""}
-   ${u.status==="active"&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
-   ${(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
-   ${u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}</div>${permTicks(u)}</div>`:""}</div>`};
+   ${u.status==="pending"?`${isDep(me_)&&NK(u.name)===ADMIN_KEY?"":`<button type="button" class="sm" data-ua="approve" data-id="${esc(u.id)}">${esc(t("approve"))}</button>`}${isMain(u)?"":`<button type="button" class="sm red" data-ud="reject" data-id="${esc(u.id)}">${esc(t("reject"))}</button>`}`:""}
+   ${me_.admin&&u.status==="active"&&u.id!==me_.id&&!isMain(u)?`<button type="button" class="sm red" data-ud="block" data-id="${esc(u.id)}">${esc(t("block"))}</button>`:""}
+   ${me_.admin&&(u.status==="blocked"||u.status==="rejected")&&!isMain(u)?`<button type="button" class="sm red" data-ud="${u.status==="blocked"?"block":"reject"}" data-id="${esc(u.id)}">${esc(t("dscOld"))}</button>`:""}
+   ${me_.admin&&u.status==="active"&&(u.pinH||u.hasPin)&&u.id!==me_.id?`<button type="button" class="sm sec" data-ua="reset" data-id="${esc(u.id)}">${esc(t("resetPin"))}</button>`:""}${depCtl(u,me_)}</div>${me_.admin&&!isDep(u)?permTicks(u):""}</div>`:""}</div>`};
   const pend=U.filter(u=>u.status==="pending"),rest=U.filter(u=>u.status!=="pending").sort((a,b)=>String(a.name).localeCompare(String(b.name)));
   return `<div class="box"><h3>⏳ ${esc(t("pend"))}</h3>${pend.length?pend.map(row).join(""):`<p class="hint">${esc(t("noPend"))}</p>`}</div><div class="box"><h3>👥 ${esc(t("users"))}</h3>${rest.map(row).join("")}</div>`;
 }
@@ -953,14 +1017,14 @@ window.TMC.toast=toast;
 /* v11 (same as base VER 7): main Admin = APPROVED Admin (active + admin) with the main name or an alias. Never removed, blocked,
    demoted or renamed away (Reset PIN still allowed). A pending request using an alias is NOT protected, so it can still be rejected. */
 const isMain=u=>!!u&&!!u.admin&&u.status==="active"&&NK(u.name)===ADMIN_KEY;const mainKept=d=>!!d&&!!d.admin&&d.status==="active"&&NK(d.name)===ADMIN_KEY;window.TMC.isMain=u=>isMain(u);window.TMC.isMainAdmin=id=>isMain(users().find(x=>x.id===id));window.TMC.discardWhy=u=>discardWhy(u);
-function discardWhy(u){if(isMain(u))return "dscMain";const m=me();if(!m||!m.admin)return "dscTok";if(u.id===m.id)return "dscSelf";
-  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if(!canFix()||(sCode()&&!sTok()))return "dscTok";return ""}  // Rotation: removal needs the Admin's own token
+function discardWhy(u){if(isMain(u))return "dscMain";const m=me();if(!m||!(m.admin||(isDep(m)&&u.status==="pending"&&!u.admin)))return m&&isDep(m)?"depNo":"dscTok";if(u.id===m.id)return "dscSelf";
+  if(u.admin&&!users().some(x=>x.id!==u.id&&x.admin&&x.status==="active"))return "dscLast";if((m.admin&&!canFix())||(sCode()&&!sTok()))return "dscTok";return ""}  // Rotation: removal needs the Admin's own token
 function discardUser(id){const u=users().find(x=>x.id===id);if(!u)return false;const w=discardWhy(u);if(w){toast(t(w));return false}
   const k="u:"+id;R[k]={kind:"u",id:String(id),u:Math.max(Date.now(),R[k]?R[k].u+1:0),del:1,data:{discarded:1,at:new Date().toISOString()}};dirty[k]=1;saveR();syncSoon();
   if(openU===id)openU=null;toast(t("dscDone").replace("%n",u.name));render();return true}
 window.TMC.discardUser=discardUser;
 function discardModal(id,why,again){const u=users().find(x=>x.id===id);if(!u)return;const w=discardWhy(u);
-  if(w==="dscTok"&&!again&&me()&&me().admin&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing: fetch one first
+  if(w==="dscTok"&&!again&&me()&&canApproveUsers(me())&&!sTok()){relogNo=0;return Promise.resolve(syncNow()).then(()=>discardModal(id,why,1),()=>discardModal(id,why,1))}  // Admin token missing: fetch one first
   if(w)return toast(t(w));
   const m=document.createElement("div");m.className="modal";m.id="dscM";
   m.innerHTML=`<div class="card dsc"><h2>${esc(t(why==="reject"?"dscRT":"dscBT").replace("%n",u.name))}</h2><p class="hint" style="font-size:18px">${esc(t("dscH").replace("%n",u.name))}</p><button type="button" class="red" id="dscY">${esc(t("dscY"))}</button><button type="button" class="sec" id="dscN">${esc(t("dscN"))}</button></div>`;
@@ -969,32 +1033,37 @@ function bindUsers(){
   document.querySelectorAll("[data-ud]").forEach(b=>b.onclick=()=>discardModal(b.dataset.id,b.dataset.ud));
   document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{openU=openU===b.dataset.open?null:b.dataset.open;render()});
   document.querySelectorAll("[data-ua]").forEach(b=>b.onclick=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;if((a==="reject"||a==="block")&&isMain(u)){toast(t("dscMain"));return}
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.id));if(!u.id)return;const a=b.dataset.ua;const mm=me();if(!mm||!(mm.admin||(isDep(mm)&&a==="approve"&&u.status==="pending"&&!u.admin&&NK(u.name)!==ADMIN_KEY)))return toast(t("depNo"));/* VER 16 */if((a==="reject"||a==="block")&&isMain(u)){toast(t("dscMain"));return}
     if(a==="approve"||a==="unblock")u.status="active";if(a==="reject")u.status="rejected";if(a==="block")u.status="blocked";
     if(a==="reset"){delete u.pinH;delete u.salt;delete u.hasPin;u.pinReset=Date.now()}
     if(a==="approve"&&!Array.isArray(u.perms))u.perms=(C.PERM_DEFAULT||[]).slice();
     put("u",u.id,u);render()});
   document.querySelectorAll("input[data-pp]").forEach(b=>b.onchange=()=>{
-    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin)return;
+    const u=Object.assign({},users().find(x=>x.id===b.dataset.pu));if(!u.id||u.admin||!me()||!me().admin)return;
     const s=new Set(permsOf(u));if(b.checked)s.add(b.dataset.pp);else s.delete(b.dataset.pp);
     u.perms=(C.PERMS||[]).map(p=>p.id).filter(id=>s.has(id));put("u",u.id,u);render()});
+  document.querySelectorAll("[data-dep]").forEach(b=>b.onclick=()=>{setDeputy(b.dataset.dep,b.dataset.on==="1");render()});  /* VER 16 */
 }
-function settingsHTML(u){
+function syncHTML(u){
   const lo=+(L.get("lastOk")||0);
-  return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
-  <div class="box"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
+  return `<div class="box" id="syncScrBox"><h3>🔄 ${esc(t("sync"))}</h3><p class="hint" id="sLine"></p><p class="hint">${esc(t("last"))}: ${lo?esc(new Date(lo).toLocaleDateString(dLoc(),{day:"numeric",month:"short",year:"numeric"})+" "+hm(new Date(lo))):"—"}</p><button type="button" id="hSync">${esc(t("syncNow"))}</button>
   ${u.admin?`<label class="hint">${esc(t("syncUrl"))}</label><div class="pw"><input id="sUrl" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-su" value="${esc(sUrl())}"><button type="button" class="eye" data-eye="sUrl">👁</button></div>
   <label class="hint">${esc(t("syncCode"))}</label><div class="pw"><input id="sCode" class="msk" type="text" autocomplete="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" name="${C.APP_ID}-sc" value="${esc(sCode())}"><button type="button" class="eye" data-eye="sCode">👁</button></div>
-  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>
+  <button type="button" class="sec" id="sSave">${esc(t("save"))}</button>`:""}</div>`;
+}
+function settingsHTML(u){
+  return `<div class="box"><h3>🌐 ${esc(t("lang"))}</h3>${langBtns()}</div>
+  <div class="box" id="syncBox"><button type="button" id="hOpenSync">🔄 ${esc(t("sync"))}</button></div>
   <div class="box"><h3>ℹ️ ${esc(t("ver"))} ${C.VER}</h3><button type="button" class="sec" id="uChk">${esc(t("updChk"))}</button><p class="hint" id="uMsg"></p></div>
-  <div class="box"><button type="button" class="sec" id="hShare">📤 ${esc(t("share"))}</button>${insHTML()}<button type="button" class="red" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
+  <div class="box" id="shareBox"><button type="button" id="hShare">📤 ${esc(t("share"))}</button></div>
+  <div class="box">${insHTML()}<button type="button" class="red" id="sOut">${esc(t("logout"))}</button><button type="button" class="sec" id="sWipe">${esc(t("wipe"))}</button></div>`;
 }
 function bindMain(u){
   {const hl=$("hLang");if(hl)hl.onchange=()=>{lang=hl.value;L.set("lang",lang);render()}}
   bindCommon();
-  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+  document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;shareQr=0;syncScr=0;render()});
   const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
-  on("hSync",()=>syncNow());on("hLists",()=>{tab="work";backRep=2;edit=null;wv="more";render();try{scrollTo(0,0)}catch(e){}});on("hShare",shareModal);
+  on("hSync",()=>syncNow());on("hOpenSync",openSyncScr);on("hShare",openShareQr);on("hWa",shareViaWhatsApp);if(shareQr)drawShareQr();on("hLists",()=>{tab="work";backRep=2;edit=null;wv="more";shareQr=0;syncScr=0;render();try{scrollTo(0,0)}catch(e){}});
   on("sSave",()=>{L.set("syurl",$("sUrl").value.trim());L.set("sycode",$("sCode").value.trim());L.del("since");syncNow().then(render)});
   on("uChk",()=>checkUpdate(true));
   on("sOut",logout);on("hOut",logout);on("sWipe",wipe);
@@ -1031,7 +1100,7 @@ window.TMC.draftClear=draftClear;
 /* ---------------- Sync status + unsynced warning ---------------- */
 let pendSince=0;
 function paintNc(){const w=$("ncW");if(!w)return;const off=!sUrl(),show=off||netBad;w.style.display=show?"block":"none";if(!show)return;
-  w.innerHTML=`<b>${esc(t("ncT"))}</b><span>${esc(off?t("ncOff"):t("ncH"))}</span>${off?"":`<button type="button" id="ncB">${esc(t("retry"))}</button>`}`;
+  w.innerHTML=`<b>${esc(t("ncT"))}</b> <span>${esc(off?t("ncOff"):t("ncH"))}</span>${off?"":`<button type="button" id="ncB">${esc(t("retry"))}</button>`}`;
   const b=$("ncB");if(b)b.onclick=()=>{if(syncOn())syncNow();else api({action:"status",name:"x"}).catch(()=>{})}}
 function paintSync(){paintNc();
   const d=$("sDot");if(d)d.className="dot "+(!syncOn()?"":sState==="busy"?"busy":sState==="err"||!navigator.onLine?"err":sState==="ok"?"ok":"");
@@ -1085,18 +1154,100 @@ const isIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent);
 function insHTML(){if(standalone())return "";if(bip)return `<button type="button" class="insB">${esc(t("insBtn"))}</button>`;if(isIos())return `<div class="insH">${esc(t("insIos"))}</div>`;return ""}
 function bindIns(){document.querySelectorAll(".insB").forEach(b=>b.onclick=async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;render()})}
 
-/* ---------------- Share app + QR ---------------- */
-function shareModal(){
-  const url=C.SHARE_URL||new URL("./",location.href).href;
-  const m=document.createElement("div");m.className="modal";
-  m.innerHTML=`<div class="card"><h2>📤 ${esc(t("share"))}</h2>${C.SHARE_URL?`<img class="qr" src="icons/qr.png" alt="QR">`:""}<p class="hint">${esc(t("shareH"))}</p><p style="word-break:break-all"><b>${esc(url)}</b></p>
-  ${navigator.share?`<button type="button" id="shS">${esc(t("shareB"))}</button>`:""}<button type="button" class="sec" id="shC">${esc(t("copy"))}</button><button type="button" class="sec" id="shX">${esc(t("close"))}</button></div>`;
-  document.body.appendChild(m);
-  const x=()=>m.remove();$("shX").onclick=x;m.onclick=e=>{if(e.target===m)x()};
-  if($("shS"))$("shS").onclick=()=>navigator.share({title:C.NAME,url:url}).catch(()=>{});
-  $("shC").onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>{$("shC").textContent=t("copied")})}catch(e){}};
+/* ---------------- Share app + QR (VER 16, Johan 28 Nov 2026) ----------------
+   Settings has one big Share app button. It opens its own screen: grey Back, QR already showing, the scan line and link, then Send on WhatsApp underneath.
+   The link is always THIS app's own address (location), never a hard-coded URL or another app.
+   On the live site that is https://johankirsten82.github.io/tmc-rotation/. QR is drawn by the bundled shared/qr.js — works offline, no CDN. */
+let shareQr=0,syncScr=0;
+function appShareUrl(){try{return new URL("./",location.href).href}catch(e){return String(location.href||"").split("#")[0]}}
+function shareText(){return t("shareMsg")+" "+appShareUrl()}
+function shareCopy(text){try{navigator.clipboard.writeText(text).then(()=>toast(t("copied")))}catch(e){toast(text)}}
+function shareSheet(url,text){
+  if(navigator.share)return navigator.share({title:C.NAME,text:t("shareMsg"),url:url}).catch(e=>{if(!e||e.name!=="AbortError")shareCopy(text)});
+  shareCopy(text);
 }
+function shareViaWhatsApp(){
+  const url=appShareUrl(),text=shareText(),wa="whatsapp://send?text="+encodeURIComponent(text);
+  window.TMC._lastShare={type:"whatsapp",href:wa,url:url,text:text};
+  if(typeof window.TMC._waOpen==="function"){if(window.TMC._waOpen(wa,text,url))return;shareSheet(url,text);return}
+  let left=false;
+  const mark=()=>{if(document.hidden)left=true};
+  document.addEventListener("visibilitychange",mark);
+  try{const a=document.createElement("a");a.href=wa;a.rel="noopener";a.style.display="none";document.body.appendChild(a);a.click();a.remove()}catch(e){}
+  setTimeout(()=>{document.removeEventListener("visibilitychange",mark);if(!left&&!document.hidden)shareSheet(url,text)},900);
+}
+function shareQrHTML(){
+  const url=appShareUrl();
+  return `<div class="box" id="shareQrBox"><canvas id="shareQrCv" class="qrCv" width="280" height="280" aria-label="QR"></canvas><p class="hint">${esc(t("shareH"))}</p><p id="shareQrUrl" style="word-break:break-all"><b>${esc(url)}</b></p><button type="button" id="hWa">${esc(t("shareWa"))}</button></div>`;
+}
+function drawShareQr(){
+  const cv=$("shareQrCv"),url=appShareUrl(),out=$("shareQrUrl");
+  if(out)out.querySelector("b")&& (out.querySelector("b").textContent=url);
+  if(!cv)return;
+  if(window.TMCQR&&typeof TMCQR.draw==="function"){TMCQR.draw(cv,url);return}
+  cv.style.display="none";
+}
+function openShareQr(){shareQr=1;syncScr=0;render();scrollTo(0,0)}
+function openSyncScr(){syncScr=1;shareQr=0;render();scrollTo(0,0)}
+window.TMC.appShareUrl=appShareUrl;window.TMC.shareViaWhatsApp=shareViaWhatsApp;window.TMC.openShareQr=openShareQr;window.TMC.openSyncScr=openSyncScr;
 
+
+/* VER 10 BACK: a big "← Back" bar at the TOP of every screen except Home (staff-friendly).
+   Order: 1) one level up inside the screen (report → report list, app hooks), 2) the screen's own top Back
+   button if it has one (kept, made big), 3) the previous screen, 4) Home. A half-filled form asks
+   "Leave without saving?" Yes / No first. Bottom tabs are unchanged. Apps extend window.TMC.nav. */
+Object.assign(T.en,{navBack:"← Back",navLeave:"Leave without saving?",navYes:"Yes",navNo:"No"});
+Object.assign(T.fr,{navBack:"← Retour",navLeave:"Quitter sans enregistrer ?",navYes:"Oui",navNo:"Non"});
+if(T.ar)Object.assign(T.ar,{navBack:"← رجوع",navLeave:"خروج بدون حفظ؟",navYes:"نعم",navNo:"لا"});
+if(T.af)Object.assign(T.af,{navBack:"← Terug",navLeave:"Gaan weg sonder om te stoor?",navYes:"Ja",navNo:"Nee"});
+const NAV={st:[],last:"",up:0,skip:0,pass:0,sticky:0,saved:0,keys:[],sets:[],ups:[],sel:[],dirty:[],clear:[]};
+NAV.ups.push(()=>{if(tab==="reports"&&typeof rp!=="undefined"&&rp.id&&REPORTS.length>1){rp.id=null;return true}return false});
+function navKey(){let o={t:tab};NAV.keys.forEach(f=>{o=f(o)||o});return JSON.stringify(o)}
+function navTyped(){return [...document.querySelectorAll("#view input,#view textarea")].some(el=>{const ty=(el.type||"").toLowerCase();if(el.disabled||el.readOnly||/^(button|submit|reset|hidden|checkbox|radio|range|color)$/.test(ty))return false;if(ty==="file")return !!(el.files&&el.files.length);const v=(el.value||"").trim();if(!v)return false;return /^(date|time|datetime-local|month|week)$/.test(ty)?el.value!==el.defaultValue:true})}
+function navDirty(){return NAV.dirty.some(f=>{try{return !!f()}catch(e){return false}})||((!!formDirty||!!NAV.sticky)&&navTyped())}
+function navGoBack(){
+  if(NAV.ups.some(f=>{try{return f()}catch(e){return false}})){NAV.skip=1;render();scrollTo(0,0);return}
+  const cur=NAV.last;for(;;){let k=null;while(NAV.st.length){k=NAV.st.pop();if(k!==NAV.last&&k!==cur)break;k=null}
+  const o=k?JSON.parse(k):{t:"home"};tab=o.t;NAV.sets.forEach(f=>f(o));NAV.skip=1;render();if(!k||NAV.last!==cur)break}scrollTo(0,0);
+}
+function navAsk(yes){
+  const m=document.createElement("div");m.className="modal navAsk";m.id="navAsk";
+  m.innerHTML=`<div class="card"><h2>${esc(t("navLeave"))}</h2><button type="button" class="red" id="navYes">${esc(t("navYes"))}</button><button type="button" class="sec" id="navNo">${esc(t("navNo"))}</button></div>`;
+  document.body.appendChild(m);$("navNo").onclick=()=>m.remove();$("navYes").onclick=()=>{m.remove();yes()};
+}
+function navClear(){const u=me();if(u)document.querySelectorAll("#view [data-draft]").forEach(el=>L.del(dKey(u,el.dataset.draft)));NAV.clear.forEach(f=>{try{f()}catch(e){}});formDirty=0;NAV.sticky=0}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest(".navBack");if(!b)return;if(NAV.pass||!navDirty()){NAV.up=1;return}
+  e.preventDefault();e.stopImmediatePropagation();navAsk(()=>{navClear();NAV.pass=1;try{b.click()}finally{NAV.pass=0}})},true);
+function navAfter(){
+  const V=$("view");if(!V||!me())return;
+  const k=navKey();
+  if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
+  NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
+  if(tab==="home"){NAV.st=[];return}
+  let b=null;const sel=NAV.sel.join(",");
+  if(sel){const c=V.querySelector(sel);if(c&&c.parentNode===V){let p=c.previousElementSibling,top=true;while(p){if(p.matches(".box,.tiles,table,form,.vgrid"))top=false;p=p.previousElementSibling}if(top)b=c}}
+  if(b){b.classList.add("navBack");b.textContent=t("navBack");V.insertBefore(b,V.firstChild)}
+  else{V.insertAdjacentHTML("afterbegin",`<button type="button" class="navBack" id="navBack">${esc(t("navBack"))}</button>`);$("navBack").onclick=navGoBack}
+}
+/* typing stays "unsaved" across redraws of the SAME screen (e.g. a pick that redraws the form) until a save or a screen change */
+{const r0=render;render=function(){const was=formDirty,k0=NAV.last;r0.apply(this,arguments);navAfter();if(NAV.last!==k0||NAV.saved)NAV.sticky=0;else if(was)NAV.sticky=1;NAV.saved=0};window.TMC.render=render}
+{const p0=put;put=function(){NAV.sticky=0;NAV.saved=1;return p0.apply(this,arguments)}}
+{const m0=remove;remove=function(){NAV.sticky=0;NAV.saved=1;return m0.apply(this,arguments)}}
+/* VER 12 SAVE-CLOSE (Johan, 5 Nov 2026): after a SUCCESSFUL Save, close the form and
+   return to the previous screen (same as the grey ← Back). Failures stay on the form with
+   what was typed. Offline saves that are queued on the phone (put wrote + dirty) count as
+   success. Apps: after put(...)!==false call TMC.afterSave(true) instead of render(); on
+   validation fail just return (stay). Do not auto-go-back from put itself — only form Saves. */
+function afterSave(ok){if(ok===false)return false;navClear();NAV.saved=1;navGoBack();return true}
+window.TMC.nav=NAV;window.TMC.navBack=navGoBack;window.TMC.navDirty=navDirty;window.TMC.afterSave=afterSave;
+/* ROTATION hooks for the Back standard (sample): work sub-screens count as separate steps; the top #eBack of Edit trip / Import / Schedule report / More becomes the big Back */
+NAV.keys.push(o=>{if(tab==="work")o.w=wv;return o});
+NAV.sets.push(o=>{if(o.t==="work"){wv=o.w||"list";edit=null}});
+NAV.sel.push("#eBack");
+NAV.ups.push(()=>{if(shareQr){shareQr=0;return true}if(syncScr){syncScr=0;return true}return false});
+NAV.keys.push(o=>{if(shareQr)o.qr=1;if(syncScr)o.sy=1;return o});
+NAV.sets.push(o=>{if("qr" in o)shareQr=o.qr?1:0;if("sy" in o)syncScr=o.sy?1:0});
+/* VER 10 BACK END + VER 12 SAVE-CLOSE */
 render();
 if(syncOn())syncNow();else if(sUrl())api({action:"status",name:"-"}).catch(()=>{});  // probe so "Not connected" shows on a fresh phone too
 })();
