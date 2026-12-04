@@ -23,7 +23,7 @@
  "APP_ID": "tmctravel",
  "NAME": "TMC Rotation",
  "SHORT": "TMC Rotation",
- "VER": "1.18.0",
+ "VER": "1.18.1",
  "COLOR": "#1d4ed8",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR_DARK": "#1e3a8a",
@@ -113,7 +113,7 @@ header .hLang{width:auto;min-height:56px;min-width:64px;margin:0;padding:0 8px;b
 .dot{width:14px;height:14px;border-radius:50%;background:#94a3b8;display:inline-block}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}.dot.busy{background:#f59e0b}
 main{padding:12px 12px 110px;max-width:600px;margin:0 auto}
 nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fff;border-top:2px solid #cbd5e1;z-index:10;padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs button{flex:1;margin:0;border-radius:0;background:#fff;color:#334155;min-height:72px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 2px}
+nav.tabs button{flex:1;margin:0;border-radius:0;background:#fff;color:#334155;min-height:72px;font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;position:relative;padding:0 2px;min-width:0}
 nav.tabs button .ticon{font-size:28px}nav.tabs button.on{color:var(--c);background:#f0fdf4;box-shadow:inset 0 4px 0 var(--c)}
 .badge{position:absolute;top:4px;inset-inline-end:18%;background:#dc2626;color:#fff;border-radius:9px;padding:0 5px;font-size:12px;line-height:18px;font-weight:700}
 .hhero{display:flex;align-items:center;gap:14px}.hhero img{border-radius:14px;flex:none}.hhero h2{margin:0;font-size:21px}#hDate{color:#475569;margin-top:2px}.hhi{font-size:18px;font-weight:700;color:#0f766e;margin-top:2px}
@@ -125,7 +125,7 @@ nav.tabs button .ticon{font-size:28px}nav.tabs button.on{color:var(--c);backgrou
 .loBand{background:#fff!important;color:#0f172a!important;border:2px solid var(--c)!important;border-radius:16px;font-weight:700;box-shadow:0 2px 8px #0000000f}
 .phPick{display:flex;gap:8px}.phPick label{flex:1;min-height:64px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--c);color:#fff;border-radius:10px;font-weight:700;font-size:17px;padding:6px;margin:6px 0;cursor:pointer}.phPick label.alt{background:#fff;color:var(--c);border:2px solid var(--c)}.phPick input{display:none}.phPrev{max-width:100%;border-radius:10px;margin-top:6px}
 .rep{width:100%;border-collapse:collapse;font-size:17px;margin:6px 0}.rep th{background:var(--rc);color:#fff;text-align:left;padding:12px 10px}.rep td{padding:12px 10px;border-bottom:1px solid #d1e7d8}.rep tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--rc) 10%,#fff)}.rep tfoot td{background:color-mix(in srgb,var(--rc) 22%,#fff);color:var(--rc);font-weight:800;border-top:3px solid var(--rc)}.repH{background:var(--rc);color:#fff;border-radius:10px;padding:12px;font-weight:800;font-size:19px;margin:6px 0}
-nav.tabs .tlab{font-size:13px;line-height:1.1;text-align:center;overflow-wrap:anywhere;max-width:100%}
+nav.tabs .tlab{display:block;width:100%;font-size:13px;line-height:1.1;text-align:center;white-space:nowrap;overflow:hidden;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none}
 .rpBar{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.rpBar button{margin:0;padding:6px 4px;font-size:16px}.rpBar button.on{background:var(--rc);color:#fff}
 .rpDates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px}.rpDates>div{min-width:0}.rpDates input{width:100%;min-width:0;max-width:100%;box-sizing:border-box}.rpDates label{margin:4px 0 0}
 .rpAct{display:grid;grid-template-columns:1fr 1fr;gap:8px}.rpAct button{margin:0}.rpAct .rpBk{grid-column:1/-1}
@@ -270,7 +270,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const $=id=>document.getElementById(id);
 /* Home standard (base VER 8, Johan 31 Oct 2026): every time is 24-hour HH:MM (18:05), never AM/PM or seconds */
 const p2=n=>(n<10?"0":"")+n,hm=d=>p2(d.getHours())+":"+p2(d.getMinutes());
-const dLoc=()=>lang==="af"?"af-ZA":lang==="fr"?"fr-FR":lang==="ar"?"ar-TD":"en-GB";
+const dLoc=()=>lang==="af"?"af-ZA":lang==="fr"?"fr-FR":lang==="ar"?"ar-TD-u-nu-latn":"en-GB";
 window.TMC.hm=hm;
 function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.title=C.NAME}
 window.TMC.T=T;window.TMC.t=t;
@@ -335,10 +335,10 @@ function setDeputy(uid,on){const m=me();if(!isMain(m)){toast(t("depNo"));return 
   if(!u.id||u.admin||isMain(u)||u.status!=="active")return false;if(on)u.deputy=1;else delete u.deputy;
   const ok=put("u",u.id,u)!==false;if(ok)toast(t(on?"depOn":"depOff").replace("%n",u.name));return ok}
 {const st=document.createElement("style");st.textContent=".sm.dep{background:#7c3aed;color:#fff}.sm.dep.on{background:#fff;color:#7c3aed;border:2px solid #7c3aed}.depBox{border:2px solid #7c3aed;background:#f5f3ff}";document.head.appendChild(st)}
-Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Make Deputy",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
-Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Nommer adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
-Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"تعيين كنائب",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
-if(T.af)Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Maak Adjunk",depRem:"Verwyder Adjunk",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
+Object.assign(T.en,{depT:"Deputy Admin",depH:"You can approve, reject and cancel waiting people and records, open photos, see all reports and do all daily work. Updates, publishing, Admins, ticks and fixing stay with the main Admin.",depMake:"Deputy Admin",depRem:"Remove Deputy",depOn:"%n is now Deputy Admin.",depOff:"%n is no longer Deputy Admin.",depNo:"Only the main Admin can do this.",depSrv:"Not saved yet: Deputy approvals work after the next server update. Ask the main Admin."});
+Object.assign(T.fr,{depT:"Admin adjoint",depH:"Vous pouvez approuver, refuser et annuler les personnes et enregistrements en attente, ouvrir les photos, voir tous les rapports et faire tout le travail du jour. Les mises à jour, la publication, les Admins, les cases et les corrections restent à l'Admin principal.",depMake:"Admin adjoint",depRem:"Retirer adjoint",depOn:"%n est maintenant Admin adjoint.",depOff:"%n n'est plus Admin adjoint.",depNo:"Seul l'Admin principal peut faire ceci.",depSrv:"Pas encore enregistré : les approbations de l'Admin adjoint marchent après la prochaine mise à jour du serveur. Demandez à l'Admin principal."});
+Object.assign(T.ar,{depT:"نائب المسؤول",depH:"يمكنك الموافقة على الأشخاص والسجلات المنتظرة ورفضها وإلغاءها، وفتح الصور، ورؤية كل التقارير والقيام بكل العمل اليومي. التحديثات والنشر والمسؤولون والصلاحيات والتصحيح تبقى للمسؤول الرئيسي.",depMake:"نائب المسؤول",depRem:"إزالة النائب",depOn:"%n الآن نائب المسؤول.",depOff:"%n لم يعد نائب المسؤول.",depNo:"فقط المسؤول الرئيسي يمكنه القيام بذلك.",depSrv:"لم يُحفظ بعد: موافقات نائب المسؤول تعمل بعد تحديث الخادم القادم. اسأل المسؤول الرئيسي."});
+if(T.af)Object.assign(T.af,{depT:"Adjunk-Admin",depH:"Jy kan wagtende mense en rekords goedkeur, afkeur en kanselleer, foto's oopmaak, alle verslae sien en al die daaglikse werk doen. Opdaterings, publisering, Admins, merkies en regstellings bly by die hoof-Admin.",depMake:"Adjunk-Admin",depRem:"Verwyder Adjunk",depOn:"%n is nou Adjunk-Admin.",depOff:"%n is nie meer Adjunk-Admin nie.",depNo:"Net die hoof-Admin kan dit doen.",depSrv:"Nog nie gestoor nie: Adjunk-goedkeurings werk ná die volgende bedienerdatering. Vra die hoof-Admin."});
 Object.assign(window.TMC,{isDep:isDep,canApproveUsers:canApproveUsers,setDeputy:setDeputy,depUOk:depUOk,depApOk:depApOk,depApprove:depApprove,depCancel:depCancel});
 /* ==== BASE VER 16 DEPUTY ADMIN END ==== */
 function canFix(){const m=me();return !!(m&&m.admin)}
@@ -439,8 +439,10 @@ function render(){
   A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="tBox"><div class="t">${esc(C.SHORT)}</div><div class="ver" id="verLab">v${esc(C.VER)}</div></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar","af"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
-  bindMain(u);paintSync();paintUpd();
+  bindMain(u);paintSync();paintUpd();fitTabs();
 }
+function fitTabs(){document.querySelectorAll("nav.tabs .tlab").forEach(el=>{el.style.fontSize="";let fs=parseFloat(getComputedStyle(el).fontSize)||12;while(el.scrollWidth>el.clientWidth+0.5&&fs>7){fs=Math.round((fs-0.5)*10)/10;el.style.fontSize=fs+"px"}});const n=document.querySelector("nav.tabs");if(n)document.documentElement.style.setProperty("--tabh",(n.offsetHeight+12)+"px")}
+addEventListener("resize",fitTabs);
 /* ONE list feeds the bottom tabs AND the Home tiles (same screens, icons, names, order) */
 function tabsOf(u){return [["home","🏠"],...(workOk(u)?[["work","🧳"]]:[]),...(repOk(u)&&REPORTS.length?[["reports","📊"]]:[]),["can","✅"],...(canApproveUsers(u)?[["users","👥",users().filter(x=>x.status==="pending").length]]:[]),["settings","⚙️"]]}
 function repOk(u){u=u||me();return !!u&&(!!u.admin||can("reports",u))}
@@ -1284,7 +1286,7 @@ function fdrOpen(id){const u=me(),d=u&&formDraftGet(id,u),f=d&&fdrDef(d._f);if(!
   FDR.pend=id;FDR.shown=id;render();try{scrollTo(0,0)}catch(e){}return true}
 function fdrFill(d){const V=$("view");if(!V||!d||!d.v)return;Object.keys(d.v).forEach(k=>{const el=document.getElementById(k);if(!el||!V.contains(el)||el.readOnly)return;const ty=(el.type||"").toLowerCase();
   if(ty==="checkbox"||ty==="radio")el.checked=!!d.v[k];else if(el.value!==d.v[k]){if(el.tagName==="SELECT"&&![...el.options].some(o=>o.value===d.v[k]))return;el.value=d.v[k]}})}
-function fdrWhen(ts){const d=new Date(+ts||Date.now()),z=n=>(n<10?"0":"")+n,lg=typeof lang==="string"?lang:"en",loc=lg==="af"?"af-ZA":lg==="fr"?"fr-FR":lg==="ar"?"ar-TD":"en-GB";
+function fdrWhen(ts){const d=new Date(+ts||Date.now()),z=n=>(n<10?"0":"")+n,lg=typeof lang==="string"?lang:"en",loc=lg==="af"?"af-ZA":lg==="fr"?"fr-FR":lg==="ar"?"ar-TD-u-nu-latn":"en-GB";
   return (d.toDateString()===new Date().toDateString()?"":d.toLocaleDateString(loc,{day:"numeric",month:"short"})+" ")+z(d.getHours())+":"+z(d.getMinutes())}
 function fdrAfter(){const u=me(),V=$("view");if(!u||!V)return;
   if(!FDR.booted){FDR.booted=1;fdrList(u);const c=formDraftGet("cur",u);if(c&&c.k&&!fdrOn()&&fdrOpen(c.k))return}   /* app opened again → straight back into the half-done form */
