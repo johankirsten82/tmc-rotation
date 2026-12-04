@@ -23,7 +23,7 @@
  "APP_ID": "tmctravel",
  "NAME": "TMC Rotation",
  "SHORT": "TMC Rotation",
- "VER": "1.19.0",
+ "VER": "1.19.1",
  "COLOR": "#1d4ed8",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR_DARK": "#1e3a8a",
@@ -438,7 +438,7 @@ function render(){
   if(!u){A.innerHTML=signinHTML();bindSignin();return}
   flow=null;
   if(tab==="users"&&!canApproveUsers(u))tab="home";if(tab==="work"&&!workOk(u))tab="home";if(tab==="reports"&&!(repOk(u)&&REPORTS.length))tab="home";
-  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="tBox"><div class="t">${esc(C.SHORT)}</div><div class="ver" id="verLab">v${esc(C.VER)}</div></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar","af"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
+  A.innerHTML=`<header id="hBand"><img src="icons/icon-192.png" alt=""><div class="tBox"><div class="t">${esc(C.SHORT)}</div></div><span class="hS" id="hS"><span id="sDot" class="dot"></span><span id="sTime" class="sTime"></span></span><select id="hLang" class="hLang" aria-label="Language">${["en","fr","ar","af"].map(l=>`<option value="${l}"${l===lang?" selected":""}>${l.toUpperCase()}</option>`).join("")}</select></header>
   <main><div id="ncW" class="bar ncW"></div><div id="updW" class="bar updW"></div><div id="pendW" class="bar pendW"></div><div id="view">${viewHTML(u)}</div></main>
   <nav class="tabs">${tabsOf(u).map(x=>navBtn(...x)).join("")}</nav>`;
   bindMain(u);paintSync();paintUpd();fitTabs();
@@ -1135,8 +1135,9 @@ function paintNc(){const w=$("ncW");if(!w)return;const off=!sUrl(),show=off||net
   w.innerHTML=`<b>${esc(t("ncT"))}</b> <span>${esc(off?t("ncOff"):t("ncH"))}</span>${off?"":`<button type="button" id="ncB">${esc(t("retry"))}</button>`}`;
   const b=$("ncB");if(b)b.onclick=()=>{if(syncOn())syncNow();else api({action:"status",name:"x"}).catch(()=>{})}}
 function paintSync(){paintNc();
-  const d=$("sDot");if(d)d.className="dot "+(!syncOn()?"":sState==="busy"?"busy":sState==="err"||!navigator.onLine?"err":sState==="ok"?"ok":"");
-  const tm=$("sTime");if(tm){const lo=+(L.get("lastOk")||0),d0=new Date(lo);tm.textContent=lo?(new Date().toDateString()===d0.toDateString()?hm(d0):d0.toLocaleDateString(dLoc(),{day:"numeric",month:"short"})+" "+hm(d0)):"—"}
+  const lo=+(L.get("lastOk")||0);   /* v1.19.1: green = connected and synced, red = anything else (never grey); time is always shown, 24-hour */
+  const d=$("sDot");if(d)d.className="dot "+(syncOn()&&navigator.onLine&&sState!=="err"&&(sState==="ok"||lo>0)?"ok":"err");
+  const tm=$("sTime");if(tm){const d0=lo?new Date(lo):new Date();tm.textContent=(lo&&new Date().toDateString()!==d0.toDateString())?d0.toLocaleDateString(dLoc(),{day:"numeric",month:"short"})+" "+hm(d0):hm(d0)}
   const s=$("sLine");if(s)s.textContent=!syncOn()?t("syncOff"):!navigator.onLine?t("offline"):sState==="err"?t("syncErr"):t("synced");
   const w=$("pendW");if(!w)return;const n=sUrl()?pending():0;
   if(!n){pendSince=0;w.style.display="none";return}if(!pendSince)pendSince=Date.now();
@@ -1256,6 +1257,7 @@ function navAfter(){
   if(NAV.skip)NAV.skip=0;else if(NAV.last&&k!==NAV.last){const i=NAV.st.lastIndexOf(k);if(i>=0)NAV.st.length=i;else if(!NAV.up)NAV.st.push(NAV.last)}NAV.up=0;
   NAV.last=k;if(NAV.st.length>30)NAV.st.shift();
   if(tab==="home"){NAV.st=[];return}
+  if(tab==="settings"||tab==="share"||tab==="users"||(tab==="reports"&&!(typeof rp!=="undefined"&&rp.id&&REPORTS.length>1)))return;   /* tab screen: leave by tapping another tab */
   let b=null;const sel=NAV.sel.join(",");
   if(sel){const c=V.querySelector(sel);if(c&&c.parentNode===V){let p=c.previousElementSibling,top=true;while(p){if(p.matches(".box,.tiles,table,form,.vgrid"))top=false;p=p.previousElementSibling}if(top)b=c}}
   if(b){b.classList.add("navBack");b.textContent=t("navBack");V.insertBefore(b,V.firstChild)}
