@@ -23,7 +23,7 @@
  "APP_ID": "tmctravel",
  "NAME": "TMC Rotation",
  "SHORT": "TMC Rotation",
- "VER": "1.25.0",
+ "VER": "1.26.0",
  "COLOR": "#1d4ed8",
  "REPORT_COLOR": "#1B7F3B",
  "COLOR_DARK": "#1e3a8a",
@@ -847,7 +847,7 @@ function vRoNote(){return `<p class="hint vRoNote">🔗 ${esc(t("vRoN"))}</p><bu
 function svBox(){const L=secondVehicles();return `<div class="box" id="svBox"><h3>🚙 ${esc(t("svT"))}</h3>${L.map(vRoRow).join("")||`<p class="hint">—</p>`}</div>`}
 function svRead(){if(!svEdit)return;const g=i=>{const e=$(i);return e?clean(e.value):""};svEdit.name=g("svName");svEdit.colour=g("svCol");svEdit.vin=g("svVin").toUpperCase().replace(/\s+/g,"")}
 try{Object.assign(window.TMC,{staffAll:()=>staffAll(),driverNames:()=>driverNames()})}catch(e){}
-function driverNames(){const S={};staffAll().forEach(n=>S[n]=1);trips().forEach(x=>{if(x.driver&&!stOff(x.driver))S[x.driver]=1;if(x.secondDrv&&!stOff(x.secondDrv))S[x.secondDrv]=1});return Object.keys(S).sort((a,b)=>fullName(a).localeCompare(fullName(b)))}
+function driverNames(){if(staffPeople().length)return staffAll();/* v1.26.0: Staff is the list */const S={};staffAll().forEach(n=>S[n]=1);trips().forEach(x=>{if(x.driver&&!stOff(x.driver))S[x.driver]=1;if(x.secondDrv&&!stOff(x.secondDrv))S[x.secondDrv]=1});return Object.keys(S).sort((a,b)=>fullName(a).localeCompare(fullName(b)))}
 function v2VehOf(x,l){return vehLabel((is2v(x)&&x.secondVehName)||(l&&l.veh)||"")}
 function v2DrvOf(x){return (is2v(x)&&x.secondDrv)||(x&&x.driver)||""}
 function charterRoute(plane){return plane==="c208"?t("tChRtC208"):plane==="b1900"?t("tChRtB1900"):""}
@@ -935,7 +935,12 @@ async function reportDocx(m){const x=docxXml(m),z=new JSZip();
   return z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"})}
 /* Full Name + Surname from staff-rotation.xlsx (Setup). Not in list = shown as saved. */
 const FULLN={"Shaun": "Shaun Smith", "Johan": "Johan Kirsten", "Elton": "Elton Spiers", "Cliff": "Cliff Nel", "Pedro": "Pedro Boshoff", "Micheal": "Michael vd Merwe", "Michael": "Michael vd Merwe", "Alex": "Alex Gillian", "Ben": "Ben Marais", "Abdul": "Abdul Oumar Abdoul", "Hamid": "Hamid Ahamat Lode", "Ibrahim": "Ibrahim Youssouf Ali", "Sabour": "Sabour Kertemar Appollinaire", "Mahamout": "Mahamout Abakar Bourma", "Sean": "Sean Versfeld", "Sebastiaan": "Sebastiaan Janse van Vuuren", "Hendrik": "Hendrik Joubert", "Abdelhadi": "Abdelhadi Silay", "Ahmat": "Ahmat Bourma", "Fadoul": "Fadoul Adam", "Haroon": "Haroon Zoulla", "Mahamat Moussa": "Mahamat Moussa Abema", "Mahamat": "Mahamat Moussa Abema", "Nouradine": "Nouradine Mahamat Adam", "Abdoullay": "Abdoullay Younouss", "Andrew": "Andrew Holloway", "Yacoub": "Yacoub Oumar Brahim", "Langsana": "Langsana Vi-Fikaoussou Djidda"};const fullName=n=>{const p=stIdx()[KEY(n)];return p?stFull(p):(FULLN[n]||n)};
-function staffAll(){const S={},idx={};stReg().forEach(p=>{idx[p.id]=1;idx[KEY(p.short||p.name)]=1;idx[KEY(stFull(p))]=1;if(stOn(p))S[p.short||p.name]=1});staffPeople().forEach(p=>{const f=String(p.name||"").trim();if(!f||idx[p.id]||idx[KEY(f)]||(p.signIn&&idx[KEY(p.signIn)]))return;idx[KEY(f)]=1;S[f]=1});/* TMC STAFF LINK: people from TMC Staff not already on this list */trips().forEach(x=>(x.group||[]).forEach(g=>{if(!idx[KEY(g)])S[g]=1}));return Object.keys(S).sort((a,b)=>fullName(a).localeCompare(fullName(b)))}
+/* v1.26.0 (Johan 13 Dec 2026 "fix rotation"): TMC Staff is THE staff list. When Staff people are on this phone, the Driver, 2nd driver,
+   passenger and 2nd-vehicle driver pickers offer ONLY Staff people (A to Z, Left not offered). A Staff person who is already in Rotation's own list
+   keeps the short name trips are saved with, so old and new trips match; old trips always show the names they were saved with.
+   STAFF0 + this phone's list are only the fallback while no Staff people have arrived yet. */
+function staffAll(){const sf=staffPeople();if(!sf.length)return staffAll0();const ix=stIdx(),S={},seen={};sf.forEach(p=>{const f=String(p.name||"").trim();if(!f)return;const r=ix[KEY(f)]||(p.signIn&&ix[KEY(p.signIn)])||ix[KEY(p.id)]||ix[p.id];const n=r?(r.short||r.name):f;const k=KEY(fullName(n));if(!n||seen[k])return;seen[k]=1;S[n]=1});return Object.keys(S).sort((a,b)=>fullName(a).localeCompare(fullName(b)))}
+function staffAll0(){const S={},idx={};stReg().forEach(p=>{idx[p.id]=1;idx[KEY(p.short||p.name)]=1;idx[KEY(stFull(p))]=1;if(stOn(p))S[p.short||p.name]=1});staffPeople().forEach(p=>{const f=String(p.name||"").trim();if(!f||idx[p.id]||idx[KEY(f)]||(p.signIn&&idx[KEY(p.signIn)]))return;idx[KEY(f)]=1;S[f]=1});/* TMC STAFF LINK: people from TMC Staff not already on this list */trips().forEach(x=>(x.group||[]).forEach(g=>{if(!idx[KEY(g)])S[g]=1}));return Object.keys(S).sort((a,b)=>fullName(a).localeCompare(fullName(b)))}
 const schedOf=x=>{if(x.sched)return normSched(x.sched);const m=/schedule\s*(\d+)/i.exec(x.src||"");if(m)return "Schedule "+(+m[1]);return "Earlier trips"};
 const nextSched=T_=>{let n=0;(T_||trips()).forEach(x=>{const k=schedNum(schedOf(x));if(k>n)n=k});return "Schedule "+(n+1)};
 const schedNum=s=>{const m=/schedule\s*(\d+)/i.exec(s);return m?+m[1]:-1};
